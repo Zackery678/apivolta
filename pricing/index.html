@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay-As-You-Go LLM API Pricing — No Subscription | API Volta</title>
+<meta name="description" content="Transparent per-token LLM API pricing in USD. Pay as you go from $0.10 per 1M tokens, top up from $5, or choose a $5 Day Pass. No monthly subscription required.">
+<meta name="keywords" content="LLM API pricing, pay as you go AI API, cheap LLM API, DeepSeek API price, GLM API price, Kimi API price, Qwen API price, MiniMax API price, AI API without subscription, USDT AI API payment, $5 AI day pass">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/pricing/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pay-As-You-Go LLM API Pricing — No Subscription | API Volta">
+<meta property="og:description" content="Transparent per-token LLM API pricing in USD. Pay as you go from $0.10 per 1M tokens, top up from $5, or choose a $5 Day Pass. No monthly subscription required.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/pricing/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pay-As-You-Go LLM API Pricing — No Subscription | API Volta">
+<meta name="twitter:description" content="Transparent per-token LLM API pricing in USD. Pay as you go from $0.10 per 1M tokens, top up from $5, or choose a $5 Day Pass. No monthly subscription required.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Pricing","item":"https://zackery678.github.io/apivolta/pricing/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a monthly subscription?","acceptedAnswer":{"@type":"Answer","text":"No. Pay-as-you-go credit is the default and has no recurring fee. Optional 30-day memberships (Solo $19, Builder $39, Scale $69) add a fixed daily allowance if you prefer predictable spend. They do not auto-renew."}},{"@type":"Question","name":"What is the minimum top-up?","acceptedAnswer":{"@type":"Answer","text":"Card, PayPal, Apple Pay and WeChat Pay payments through Paddle start at $5. USDT top-ups start at $3."}},{"@type":"Question","name":"How are token prices calculated?","acceptedAnswer":{"@type":"Answer","text":"Each model has an input price and an output price per 1M tokens. Input includes your prompt and system messages; output includes the generated completion. The two are billed separately."}},{"@type":"Question","name":"Are prices the same for every model?","acceptedAnswer":{"@type":"Answer","text":"No. Prices range from $0.10 / $0.40 per 1M tokens for MiniMax M3.1 Flash to $9.07 / $45.35 for the largest catalog entries. The model catalog lists every published price."}},{"@type":"Question","name":"Do I pay extra for streaming or tool calls?","acceptedAnswer":{"@type":"Answer","text":"Streaming uses the same token prices. Tool definitions and tool results are billed as input and output tokens like any other message content; there is no separate tool-call surcharge listed in the catalog."}},{"@type":"Question","name":"Are taxes included?","acceptedAnswer":{"@type":"Answer","text":"Prices are shown in USD before tax. The payment provider may add VAT, GST or local taxes at checkout based on your billing country."}},{"@type":"Question","name":"Can I get a refund?","acceptedAnswer":{"@type":"Answer","text":"Refund eligibility is described in the Refund Policy. The Day Pass is non-refundable once activated because access is granted immediately."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/" class="active">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><span class="current">Pricing</span></nav>
+    <span class="eyebrow">Pay as you go · No subscription</span>
+    <h1>Simple, published API pricing</h1>
+    <p class="lede">Pay only for the tokens you use, at prices you can read before you sign up. There is no
+    monthly minimum and no sales call. Add prepaid credit, create a key and start sending requests.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=pricing_hero">Add credit &amp; get a key</a>
+      <a class="btn btn-ghost" href="/apivolta/tools/cost-calculator/">Estimate your monthly cost</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      <div class="card">
+        <span class="badge">Most flexible</span>
+        <h3 class="mt-2">Pay as you go</h3>
+        <p class="muted">One prepaid balance for all 21 models. Top up from $5 by card or $3 by USDT. Use any model,
+        any time, with no expiry pressure from a subscription.</p>
+        <div class="price-panel" style="grid-template-columns:1fr;margin:18px 0 0">
+          <div class="price-cell"><div class="label">Starting price</div><div class="value">$0.10</div><div class="sub">per 1M input tokens</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge">Burst usage</span>
+        <h3 class="mt-2">$5 Day Pass</h3>
+        <p class="muted">24 hours of unlimited tokens on DeepSeek V4.1 Flash with up to 5 parallel requests.
+        Built for agent runs, migrations and hackathons.</p>
+        <div class="price-panel" style="grid-template-columns:1fr;margin:18px 0 0">
+          <div class="price-cell"><div class="label">Flat price</div><div class="value">$5</div><div class="sub">24 hours · one model</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge grey">Predictable</span>
+        <h3 class="mt-2">30-day memberships</h3>
+        <p class="muted">Fixed daily allowances that reset at 00:00 UTC. Solo $19, Builder $39, Scale $69 for 30 days.
+        Memberships do not auto-renew.</p>
+        <div class="price-panel" style="grid-template-columns:1fr;margin:18px 0 0">
+          <div class="price-cell"><div class="label">Starting price</div><div class="value">$19</div><div class="sub">per 30 days</div></div>
+        </div>
+        <p class="small muted mt-2"><a href="https://app.apivolta.com/plans?utm_source=github_pages&utm_medium=referral&utm_campaign=pricing_body" rel="noopener">See current daily allowances →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Price list</p>
+      <h2>Every published model price</h2>
+      <p>USD per 1M tokens. This table mirrors the live catalog; the live catalog and checkout are authoritative if
+      they differ.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Model</th><th>Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th>Capabilities</th><th>Best for</th></tr></thead>
+      <tbody><tr data-vendor="deepseek" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/DeepSeek-V4-Flash.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/deepseek-v4-flash/">DeepSeek V4 Flash</a></span><span class="vendor">DeepSeek</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.18</td>
+<td class="num">$0.36</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">High-volume chat, extraction and code</td>
+</tr><tr data-vendor="deepseek" data-caps="text|code|reasoning|structured output">
+<td><div class="model-cell"><img src="/apivolta/assets/models/DeepSeek-V4-Pro.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/deepseek-v4-pro/">DeepSeek V4 Pro</a></span><span class="vendor">DeepSeek</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.67</td>
+<td class="num">$1.34</td>
+<td>Text, Code, Reasoning, Structured output</td>
+<td class="muted small">Complex analysis, production code, JSON</td>
+</tr><tr data-vendor="deepseek" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/DeepSeek-V4.1-Flash.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a></span><span class="vendor">DeepSeek</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.18</td>
+<td class="num">$0.36</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">A refreshed Flash snapshot for new builds</td>
+</tr><tr data-vendor="zhipu ai" data-caps="text|code|reasoning|structured output">
+<td><div class="model-cell"><img src="/apivolta/assets/models/GLM-5.3.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/glm-5-3/">GLM-5.3</a></span><span class="vendor">Zhipu AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$1.16</td>
+<td class="num">$4.06</td>
+<td>Text, Code, Reasoning, Structured output</td>
+<td class="muted small">Bilingual agents and tool calling</td>
+</tr><tr data-vendor="zhipu ai" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/GLM-5.3-flash.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/glm-5-3-flash/">GLM-5.3 Flash</a></span><span class="vendor">Zhipu AI</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.12</td>
+<td class="num">$0.41</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Cheap bilingual chat at scale</td>
+</tr><tr data-vendor="moonshot ai" data-caps="text|code|reasoning">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Kimi-K2.6.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/kimi-k2-6/">Kimi K2.6</a></span><span class="vendor">Moonshot AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.65</td>
+<td class="num">$2.68</td>
+<td>Text, Code, Reasoning</td>
+<td class="muted small">Long documents and research workflows</td>
+</tr><tr data-vendor="moonshot ai" data-caps="text|code|tool use|reasoning">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Kimi-K2.7-Code.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/kimi-k2-7-code/">Kimi K2.7 Code</a></span><span class="vendor">Moonshot AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$1.16</td>
+<td class="num">$4.81</td>
+<td>Text, Code, Tool use, Reasoning</td>
+<td class="muted small">Repository-level coding agents</td>
+</tr><tr data-vendor="moonshot ai" data-caps="text|code|long context|reasoning">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Kimi-K3.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/kimi-k3/">Kimi K3</a></span><span class="vendor">Moonshot AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$3.34</td>
+<td class="num">$16.70</td>
+<td>Text, Code, Long context, Reasoning</td>
+<td class="muted small">Hard long-context reasoning</td>
+</tr><tr data-vendor="minimax" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/MiniMax-M3.1-Flash.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a></span><span class="vendor">MiniMax</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.10</td>
+<td class="num">$0.40</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Lowest-cost production traffic</td>
+</tr><tr data-vendor="minimax" data-caps="text|code|reasoning|tool use">
+<td><div class="model-cell"><img src="/apivolta/assets/models/MiniMax-M2.5.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/minimax-m2-5/">MiniMax M2.5</a></span><span class="vendor">MiniMax</span></div></div></td>
+<td>200K</td>
+<td class="num">$0.24</td>
+<td class="num">$0.96</td>
+<td>Text, Code, Reasoning, Tool use</td>
+<td class="muted small">Agent loops on a budget</td>
+</tr><tr data-vendor="alibaba qwen" data-caps="text|code|reasoning|multimodal|tool use">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Qwen3.5-397B-A17B.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/qwen3-5-397b-a17b/">Qwen3.5 397B A17B</a></span><span class="vendor">Alibaba Qwen</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.36</td>
+<td class="num">$2.14</td>
+<td>Text, Code, Reasoning, Multimodal, Tool use</td>
+<td class="muted small">Multilingual, multimodal agent workloads</td>
+</tr><tr data-vendor="alibaba qwen" data-caps="text|code|reasoning|tool use">
+<td><div class="model-cell"><img src="/apivolta/assets/models/qwen3.7-max.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/qwen3-7-max/">Qwen3.7 Max</a></span><span class="vendor">Alibaba Qwen</span></div></div></td>
+<td>262K</td>
+<td class="num">$1.34</td>
+<td class="num">$4.01</td>
+<td>Text, Code, Reasoning, Tool use</td>
+<td class="muted small">Flagship Qwen reasoning and agents</td>
+</tr><tr data-vendor="tencent hunyuan" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/hy4.jpg" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/hy4/">Hunyuan hy4</a></span><span class="vendor">Tencent Hunyuan</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.23</td>
+<td class="num">$0.90</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Cost-effective Chinese general chat</td>
+</tr><tr data-vendor="deepseek" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/DeepSeek-V4.1-Flash-1017.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias">DeepSeek V4.1 Flash 1017</span><span class="vendor">DeepSeek</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.18</td>
+<td class="num">$0.36</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Pinned Flash snapshot</td>
+</tr><tr data-vendor="zhipu ai" data-caps="text|code|reasoning|structured output">
+<td><div class="model-cell"><img src="/apivolta/assets/models/GLM-5.2.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias">GLM-5.2</span><span class="vendor">Zhipu AI</span></div></div></td>
+<td>131K</td>
+<td class="num">$1.16</td>
+<td class="num">$4.06</td>
+<td>Text, Code, Reasoning, Structured output</td>
+<td class="muted small">Previous GLM flagship</td>
+</tr><tr data-vendor="moonshot ai" data-caps="text|code|reasoning|multimodal">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Kimi-K2.5.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias">Kimi K2.5</span><span class="vendor">Moonshot AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.40</td>
+<td class="num">$2.09</td>
+<td>Text, Code, Reasoning, Multimodal</td>
+<td class="muted small">Lower-cost Kimi with multimodal input</td>
+</tr><tr data-vendor="minimax" data-caps="text|code|reasoning">
+<td><div class="model-cell"><img src="/apivolta/assets/models/MiniMax-M2.7.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias">MiniMax M2.7</span><span class="vendor">MiniMax</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.38</td>
+<td class="num">$1.50</td>
+<td>Text, Code, Reasoning</td>
+<td class="muted small">Mid-tier MiniMax reasoning</td>
+</tr><tr data-vendor="alibaba qwen" data-caps="text|vision|code">
+<td><div class="model-cell"><img src="/apivolta/assets/models/qwen3-vl-plus.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias">Qwen3 VL Plus</span><span class="vendor">Alibaba Qwen</span></div></div></td>
+<td>—</td>
+<td class="num">$0.11</td>
+<td class="num">$1.10</td>
+<td>Text, Vision, Code</td>
+<td class="muted small">Low-cost vision understanding</td>
+</tr><tr data-vendor="alibaba qwen" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/qwen3.6-plus.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias">Qwen3.6 Plus</span><span class="vendor">Alibaba Qwen</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.36</td>
+<td class="num">$2.14</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Balanced Qwen chat and code</td>
+</tr><tr data-vendor="tencent hunyuan" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/hy3.jpg" alt="" width="26" height="26" loading="lazy"><div><span class="alias">Hunyuan hy3</span><span class="vendor">Tencent Hunyuan</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.23</td>
+<td class="num">$0.90</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Previous Hunyuan generation</td>
+</tr><tr data-vendor="tencent hunyuan" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/hy4-preview.jpg" alt="" width="26" height="26" loading="lazy"><div><span class="alias">Hunyuan hy4 Preview</span><span class="vendor">Tencent Hunyuan</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.23</td>
+<td class="num">$0.90</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Preview builds of hy4</td>
+</tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="split">
+      <div>
+        <p class="kicker">How billing works</p>
+        <h2>Input tokens and output tokens are priced separately</h2>
+        <p class="muted">A request has two billable parts. The prompt, system message, retrieved context and tool
+        results are input. The model's generated answer, including reasoning tokens where the model exposes them,
+        is output. Output usually costs more because generation is the expensive part.</p>
+        <p class="muted">Example with DeepSeek V4 Flash: a request with 2,000 input tokens and 500 output tokens costs
+        <strong>$0.00036 + $0.00018 = $0.00054</strong>. At 1,000 requests per day that is about $0.54 per day,
+        or $16.20 for 30 days — before any retries or extra context.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="/apivolta/tools/cost-calculator/">Run your own numbers</a></div>
+      </div>
+      <div>
+        <div class="callout"><strong>No hidden model multiplier.</strong> The price in the table is the price used for
+        billing. This site does not advertise a teaser rate that changes after sign-up.</div>
+        <div class="callout green"><strong>Prepaid, not postpaid.</strong> You cannot receive a surprise invoice at the
+        end of the month. When the balance runs out, requests stop until you top up.</div>
+        <div class="callout"><strong>Payment options.</strong> Paddle handles cards, PayPal, Apple Pay and WeChat Pay.
+        USDT is accepted on TRC20, BEP20, Polygon, Arbitrum, Optimism and Base. WeChat Pay appears in the Paddle
+        checkout after selecting China as the billing country.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">FAQ</p><h2>Pricing questions</h2></div>
+    <div class="faq">
+<details><summary>Is there a monthly subscription?</summary><div class="answer"><p>No. Pay-as-you-go credit is the default and has no recurring fee. Optional 30-day memberships (Solo $19, Builder $39, Scale $69) add a fixed daily allowance if you prefer predictable spend. They do not auto-renew.</p></div></details>
+<details><summary>What is the minimum top-up?</summary><div class="answer"><p>Card, PayPal, Apple Pay and WeChat Pay payments through Paddle start at $5. USDT top-ups start at $3.</p></div></details>
+<details><summary>How are token prices calculated?</summary><div class="answer"><p>Each model has an input price and an output price per 1M tokens. Input includes your prompt and system messages; output includes the generated completion. The two are billed separately.</p></div></details>
+<details><summary>Are prices the same for every model?</summary><div class="answer"><p>No. Prices range from $0.10 / $0.40 per 1M tokens for MiniMax M3.1 Flash to $9.07 / $45.35 for the largest catalog entries. The <a href="/apivolta/models/">model catalog</a> lists every published price.</p></div></details>
+<details><summary>Do I pay extra for streaming or tool calls?</summary><div class="answer"><p>Streaming uses the same token prices. Tool definitions and tool results are billed as input and output tokens like any other message content; there is no separate tool-call surcharge listed in the catalog.</p></div></details>
+<details><summary>Are taxes included?</summary><div class="answer"><p>Prices are shown in USD before tax. The payment provider may add VAT, GST or local taxes at checkout based on your billing country.</p></div></details>
+<details><summary>Can I get a refund?</summary><div class="answer"><p>Refund eligibility is described in the <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=pricing_faq" rel="noopener">Refund Policy</a>. The Day Pass is non-refundable once activated because access is granted immediately.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Put $5 on the balance and test it</h2><p>There is no subscription to cancel. Add credit, create a key and compare output on your own prompts.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=pricing_bottom" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=pricing_bottom" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

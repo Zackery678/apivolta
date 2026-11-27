@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API Gateway for DeepSeek, GLM, Kimi &amp; Qwen | API Volta</title>
+<meta name="description" content="One OpenAI-compatible API key for 21 production models. Published USD token prices from $0.10 per 1M tokens, prepaid credit, no subscription, card or USDT.">
+<meta name="keywords" content="AI API gateway, OpenAI-compatible API, DeepSeek API, DeepSeek V4 Flash API, GLM-5.3 API, Kimi K2.6 API, Qwen API, MiniMax API, cheap LLM API, pay as you go AI API, LLM API pricing, API Volta">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI API Gateway for DeepSeek, GLM, Kimi &amp; Qwen | API Volta">
+<meta property="og:description" content="One OpenAI-compatible API key for 21 production models. Published USD token prices from $0.10 per 1M tokens, prepaid credit, no subscription, card or USDT.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI API Gateway for DeepSeek, GLM, Kimi &amp; Qwen | API Volta">
+<meta name="twitter:description" content="One OpenAI-compatible API key for 21 production models. Published USD token prices from $0.10 per 1M tokens, prepaid credit, no subscription, card or USDT.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"API Volta","url":"https://app.apivolta.com/","logo":"https://app.apivolta.com/logo.png","email":"support@apivolta.com","description":"Independent OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan models."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"API Volta","url":"https://app.apivolta.com/","sameAs":[]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is API Volta?","acceptedAnswer":{"@type":"Answer","text":"API Volta is an independent API gateway that puts multiple AI models behind one OpenAI-compatible endpoint. You create one account, add prepaid credit and call models such as DeepSeek V4, GLM-5.3, Kimi K2.6 and MiniMax M3.1 with the official OpenAI SDK."}},{"@type":"Question","name":"Do I need a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. Pay-as-you-go credit is the default: you are billed per token at the published USD prices. Optional 30-day memberships and a $5 Day Pass exist for predictable or burst usage."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Prices start at $0.10 per 1M input tokens and $0.40 per 1M output tokens for MiniMax M3.1 Flash. DeepSeek V4 Flash is $0.18 / $0.36. Every model's input and output price is published on the pricing page."}},{"@type":"Question","name":"Which payment methods are supported?","acceptedAnswer":{"@type":"Answer","text":"Card, PayPal, Apple Pay and WeChat Pay through Paddle, plus USDT on TRC20, BEP20, Polygon, Arbitrum, Optimism and Base. The card route has a $5 minimum; USDT has a $3 minimum."}},{"@type":"Question","name":"Can I use it with Cursor, Cline or Open WebUI?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any client that accepts an OpenAI-compatible base URL can use API Volta. See the integration guides for exact settings."}},{"@type":"Question","name":"Is API Volta affiliated with the model providers?","acceptedAnswer":{"@type":"Answer","text":"No. API Volta is an independent gateway. DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax and Tencent are not affiliated with or endorsing this service."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>OpenAI-compatible · Pay as you go</span>
+      <h1>One API key for <span class="grad">DeepSeek, GLM, Kimi, Qwen</span> and MiniMax</h1>
+      <p class="lede">Stop wiring a different SDK, invoice and key for every model. API Volta puts 21 production
+      models behind one <code>https://app.apivolta.com/v1</code> endpoint, with published per-token USD prices
+      and prepaid credit. No subscription required.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=home_hero">Get your API key</a>
+        <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=home_hero">See published prices</a>
+      </div>
+      <ul class="hero-facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>21 production models</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>From $0.10 / 1M tokens</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cards, PayPal &amp; USDT</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Streaming &amp; tools</li>
+      </ul>
+    </div>
+    <div class="code-card" aria-label="Python example">
+      <div class="code-card-head"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span class="code-card-title">quickstart.py</span></div>
+      <pre><code><span class="k">from</span> openai <span class="k">import</span> OpenAI
+
+client = OpenAI(
+    api_key=<span class="s">"YOUR_API_VOLTA_KEY"</span>,
+    base_url=<span class="s">"https://app.apivolta.com/v1"</span>,
+)
+
+resp = client.chat.completions.create(
+    model=<span class="s">"DeepSeek-V4-Flash"</span>,
+    messages=[{
+        <span class="s">"role"</span>: <span class="s">"user"</span>,
+        <span class="s">"content"</span>: <span class="s">"Explain vector databases briefly."</span>,
+    }],
+)
+<span class="k">print</span>(resp.choices[<span class="n">0</span>].message.content)</code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="logo-strip"><span>Models behind one endpoint</span><img src="/apivolta/assets/models/DeepSeek-V4-Flash.png" alt="DeepSeek" height="26" loading="lazy"><img src="/apivolta/assets/models/GLM-5.3.png" alt="Zhipu AI" height="26" loading="lazy"><img src="/apivolta/assets/models/Kimi-K2.6.png" alt="Moonshot AI" height="26" loading="lazy"><img src="/apivolta/assets/models/Qwen3.5-397B-A17B.png" alt="Alibaba Qwen" height="26" loading="lazy"><img src="/apivolta/assets/models/MiniMax-M3.1-Flash.png" alt="MiniMax" height="26" loading="lazy"><img src="/apivolta/assets/models/hy4.jpg" alt="Tencent Hunyuan" height="26" loading="lazy"><span>+ 15 more</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Why API Volta</p>
+      <h2>Fewer integrations. Clearer invoices.</h2>
+      <p>Most teams end up with three or four model vendors, each with its own key format, dashboard and billing
+      cycle. API Volta collapses that into one endpoint and one prepaid balance.</p>
+    </div>
+    <div class="grid grid-4">
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h3>One key, one base URL</h3>
+        <p>Use the official OpenAI SDK. Change <code>base_url</code> and <code>model</code>, keep the rest of your code.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M17 7H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Published USD prices</h3>
+        <p>Input and output prices are shown per 1M tokens. No credit multipliers to decode before you commit.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+        <h3>Pay without a subscription</h3>
+        <p>Prepaid credit via card, PayPal, Apple Pay, WeChat Pay or USDT. Top up from $5 (card) or $3 (USDT).</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></div>
+        <h3>$5 unlimited Day Pass</h3>
+        <p>Need a burst day? Run unlimited tokens on one DeepSeek model for 24 hours with up to 5 parallel requests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Model catalog</p>
+      <h2>Popular models and published prices</h2>
+      <p>All prices are USD per 1M tokens. The live catalog on app.apivolta.com is the authoritative source.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Model</th><th>Context</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th>Capabilities</th><th>Best for</th></tr></thead>
+        <tbody><tr data-vendor="deepseek" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/DeepSeek-V4-Flash.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/deepseek-v4-flash/">DeepSeek V4 Flash</a></span><span class="vendor">DeepSeek</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.18</td>
+<td class="num">$0.36</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">High-volume chat, extraction and code</td>
+</tr><tr data-vendor="deepseek" data-caps="text|code|reasoning|structured output">
+<td><div class="model-cell"><img src="/apivolta/assets/models/DeepSeek-V4-Pro.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/deepseek-v4-pro/">DeepSeek V4 Pro</a></span><span class="vendor">DeepSeek</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.67</td>
+<td class="num">$1.34</td>
+<td>Text, Code, Reasoning, Structured output</td>
+<td class="muted small">Complex analysis, production code, JSON</td>
+</tr><tr data-vendor="zhipu ai" data-caps="text|code|reasoning|structured output">
+<td><div class="model-cell"><img src="/apivolta/assets/models/GLM-5.3.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/glm-5-3/">GLM-5.3</a></span><span class="vendor">Zhipu AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$1.16</td>
+<td class="num">$4.06</td>
+<td>Text, Code, Reasoning, Structured output</td>
+<td class="muted small">Bilingual agents and tool calling</td>
+</tr><tr data-vendor="zhipu ai" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/GLM-5.3-flash.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/glm-5-3-flash/">GLM-5.3 Flash</a></span><span class="vendor">Zhipu AI</span></div></div></td>
+<td>131K</td>
+<td class="num">$0.12</td>
+<td class="num">$0.41</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Cheap bilingual chat at scale</td>
+</tr><tr data-vendor="moonshot ai" data-caps="text|code|reasoning">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Kimi-K2.6.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/kimi-k2-6/">Kimi K2.6</a></span><span class="vendor">Moonshot AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.65</td>
+<td class="num">$2.68</td>
+<td>Text, Code, Reasoning</td>
+<td class="muted small">Long documents and research workflows</td>
+</tr><tr data-vendor="moonshot ai" data-caps="text|code|tool use|reasoning">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Kimi-K2.7-Code.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/kimi-k2-7-code/">Kimi K2.7 Code</a></span><span class="vendor">Moonshot AI</span></div></div></td>
+<td>262K</td>
+<td class="num">$1.16</td>
+<td class="num">$4.81</td>
+<td>Text, Code, Tool use, Reasoning</td>
+<td class="muted small">Repository-level coding agents</td>
+</tr><tr data-vendor="minimax" data-caps="text|code|fast">
+<td><div class="model-cell"><img src="/apivolta/assets/models/MiniMax-M3.1-Flash.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a></span><span class="vendor">MiniMax</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.10</td>
+<td class="num">$0.40</td>
+<td>Text, Code, Fast</td>
+<td class="muted small">Lowest-cost production traffic</td>
+</tr><tr data-vendor="alibaba qwen" data-caps="text|code|reasoning|multimodal|tool use">
+<td><div class="model-cell"><img src="/apivolta/assets/models/Qwen3.5-397B-A17B.png" alt="" width="26" height="26" loading="lazy"><div><span class="alias"><a href="/apivolta/models/qwen3-5-397b-a17b/">Qwen3.5 397B A17B</a></span><span class="vendor">Alibaba Qwen</span></div></div></td>
+<td>262K</td>
+<td class="num">$0.36</td>
+<td class="num">$2.14</td>
+<td>Text, Code, Reasoning, Multimodal, Tool use</td>
+<td class="muted small">Multilingual, multimodal agent workloads</td>
+</tr></tbody>
+      </table>
+    </div>
+    <div class="btn-row mt-3">
+      <a class="btn btn-ghost" href="/apivolta/models/">Browse all 21 models</a>
+      <a class="btn btn-ghost" href="/apivolta/tools/cost-calculator/">Estimate your token cost</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="split">
+      <div>
+        <p class="kicker">Built for production</p>
+        <h2>Drop-in compatible, not a new SDK to learn</h2>
+        <p class="muted">API Volta exposes the OpenAI chat completions and responses shapes. If your application
+        already speaks OpenAI, migration is usually a two-line change. Streaming, system prompts, tool definitions
+        and structured output work the way your client expects.</p>
+        <ul class="checklist">
+          <li>Works with the official OpenAI Python and Node SDKs</li>
+          <li>Compatible with Cursor, Cline, Open WebUI, LangChain and most OpenAI-style clients</li>
+          <li>Exact model aliases such as <code>DeepSeek-V4-Flash</code> and <code>GLM-5.3</code></li>
+          <li>Usage tracked per key, with a single prepaid balance</li>
+        </ul>
+        <div class="btn-row mt-3">
+          <a class="btn btn-primary" href="/apivolta/guides/">Read the integration guides</a>
+          <a class="btn btn-ghost" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=home_body">API documentation</a>
+        </div>
+      </div>
+      <div>
+        <div class="codeblock">
+          <div class="codeblock-head"><span>Node.js / TypeScript</span><button class="copy-btn" type="button" data-copy="node-sample">Copy</button></div>
+          <pre><code id="node-sample">import OpenAI from "openai";
+
+const client = new OpenAI({
+  apiKey: process.env.API_VOLTA_API_KEY,
+  baseURL: "https://app.apivolta.com/v1",
+});
+
+const stream = await client.chat.completions.create({
+  model: "GLM-5.3",
+  messages: [{ role: "user", content: "Draft a SQL migration plan." }],
+  stream: true,
+});
+
+for await (const chunk of stream) {
+  process.stdout.write(chunk.choices[0]?.delta?.content ?? "");
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      <a class="card" href="/apivolta/day-pass/">
+        <span class="badge">$5 flat</span>
+        <h3 class="mt-2">Day Pass</h3>
+        <p>24 hours of unlimited tokens on DeepSeek V4.1 Flash, up to 5 concurrent requests. For agent runs,
+        migrations and hackathons.</p>
+        <span class="more">How the Day Pass works →</span>
+      </a>
+      <a class="card" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=home_hero">
+        <span class="badge grey">From $0.10 / 1M</span>
+        <h3 class="mt-2">Pay as you go</h3>
+        <p>Prepaid credit that works across every model. No monthly minimum and no subscription.</p>
+        <span class="more">See the price list →</span>
+      </a>
+      <a class="card" href="https://app.apivolta.com/plans?utm_source=github_pages&utm_medium=referral&utm_campaign=home_cards" rel="noopener">
+        <span class="badge grey">30-day memberships</span>
+        <h3 class="mt-2">Solo, Builder &amp; Scale</h3>
+        <p>Fixed daily allowances for teams that want predictable spend. Plans start at $19 for 30 days.</p>
+        <span class="more">Compare memberships →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Integrations</p>
+      <h2>Use API Volta where you already work</h2>
+      <p>Step-by-step setup guides for the tools developers actually use to write and ship code.</p>
+    </div>
+    <div class="grid grid-4">
+      <a class="card" href="/apivolta/guides/openai-sdk/"><h3>OpenAI SDK</h3><p>Python and Node examples, streaming and error handling.</p><span class="more">Read guide →</span></a>
+      <a class="card" href="/apivolta/guides/cursor/"><h3>Cursor</h3><p>Point Cursor at an OpenAI-compatible endpoint and pick a model.</p><span class="more">Read guide →</span></a>
+      <a class="card" href="/apivolta/guides/cline/"><h3>Cline</h3><p>Configure an OpenAI Compatible provider inside VS Code.</p><span class="more">Read guide →</span></a>
+      <a class="card" href="/apivolta/guides/open-webui/"><h3>Open WebUI</h3><p>Connect a self-hosted chat UI to your API Volta key.</p><span class="more">Read guide →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">FAQ</p>
+      <h2>Questions before you start</h2>
+    </div>
+    <div class="faq">
+<details><summary>What is API Volta?</summary><div class="answer"><p>API Volta is an independent API gateway that puts multiple AI models behind one OpenAI-compatible endpoint. You create one account, add prepaid credit and call models such as DeepSeek V4, GLM-5.3, Kimi K2.6 and MiniMax M3.1 with the official OpenAI SDK.</p></div></details>
+<details><summary>Do I need a subscription?</summary><div class="answer"><p>No. Pay-as-you-go credit is the default: you are billed per token at the published USD prices. Optional 30-day memberships and a $5 Day Pass exist for predictable or burst usage.</p></div></details>
+<details><summary>How much does it cost?</summary><div class="answer"><p>Prices start at $0.10 per 1M input tokens and $0.40 per 1M output tokens for MiniMax M3.1 Flash. DeepSeek V4 Flash is $0.18 / $0.36. Every model's input and output price is published on the <a href="/apivolta/pricing/">pricing page</a>.</p></div></details>
+<details><summary>Which payment methods are supported?</summary><div class="answer"><p>Card, PayPal, Apple Pay and WeChat Pay through Paddle, plus USDT on TRC20, BEP20, Polygon, Arbitrum, Optimism and Base. The card route has a $5 minimum; USDT has a $3 minimum.</p></div></details>
+<details><summary>Can I use it with Cursor, Cline or Open WebUI?</summary><div class="answer"><p>Yes. Any client that accepts an OpenAI-compatible base URL can use API Volta. See the <a href="/apivolta/guides/">integration guides</a> for exact settings.</p></div></details>
+<details><summary>Is API Volta affiliated with the model providers?</summary><div class="answer"><p>No. API Volta is an independent gateway. DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax and Tencent are not affiliated with or endorsing this service.</p></div></details>
+</div>
+    <p class="small muted mt-3">More answers on the <a href="/apivolta/faq/">full FAQ page</a>.</p>
+  </div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Start with $5 of credit — no subscription</h2><p>Create an account, add credit and send your first OpenAI-compatible request in minutes.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=home_bottom" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=home_bottom" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM API Cost Calculator — Estimate Token Spend | API Volta</title>
+<meta name="description" content="Free LLM API cost calculator. Pick a model, enter input/output tokens and requests per day, and estimate daily and monthly spend using published USD prices.">
+<meta name="keywords" content="LLM API cost calculator, AI API cost calculator, token cost calculator, LLM pricing calculator, OpenAI API cost estimate, DeepSeek API cost, estimate LLM spend">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/tools/cost-calculator/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LLM API Cost Calculator — Estimate Token Spend | API Volta">
+<meta property="og:description" content="Free LLM API cost calculator. Pick a model, enter input/output tokens and requests per day, and estimate daily and monthly spend using published USD prices.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/tools/cost-calculator/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM API Cost Calculator — Estimate Token Spend | API Volta">
+<meta name="twitter:description" content="Free LLM API cost calculator. Pick a model, enter input/output tokens and requests per day, and estimate daily and monthly spend using published USD prices.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Tools","item":"/apivolta/tools/cost-calculator/"},{"@type":"ListItem","position":3,"name":"Cost calculator","item":"https://zackery678.github.io/apivolta/tools/cost-calculator/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><span class="current">Tools</span><span class="sep">/</span><span class="current">Cost calculator</span></nav>
+    <span class="eyebrow">Free tool · No sign-up</span>
+    <h1>LLM API cost calculator</h1>
+    <p class="lede">Estimate what your workload costs before you commit. Pick a model, describe a typical request
+    and see the per-request, daily and monthly totals using the published USD prices.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="calc">
+      <div class="calc-form">
+        <div class="field">
+          <label for="calc-model">Model</label>
+          <select id="calc-model"><option value="DeepSeek-V4-Flash">DeepSeek V4 Flash — $0.18 in / $0.36 out per 1M</option><option value="DeepSeek-V4-Pro">DeepSeek V4 Pro — $0.67 in / $1.34 out per 1M</option><option value="DeepSeek-V4.1-Flash">DeepSeek V4.1 Flash — $0.18 in / $0.36 out per 1M</option><option value="GLM-5.3">GLM-5.3 — $1.16 in / $4.06 out per 1M</option><option value="GLM-5.3-flash">GLM-5.3 Flash — $0.12 in / $0.41 out per 1M</option><option value="Kimi-K2.6">Kimi K2.6 — $0.65 in / $2.68 out per 1M</option><option value="Kimi-K2.7-Code">Kimi K2.7 Code — $1.16 in / $4.81 out per 1M</option><option value="Kimi-K3">Kimi K3 — $3.34 in / $16.70 out per 1M</option><option value="MiniMax-M3.1-Flash">MiniMax M3.1 Flash — $0.10 in / $0.40 out per 1M</option><option value="MiniMax-M2.5">MiniMax M2.5 — $0.24 in / $0.96 out per 1M</option><option value="Qwen3.5-397B-A17B">Qwen3.5 397B A17B — $0.36 in / $2.14 out per 1M</option><option value="qwen3.7-max">Qwen3.7 Max — $1.34 in / $4.01 out per 1M</option><option value="hy4">Hunyuan hy4 — $0.23 in / $0.90 out per 1M</option><option value="DeepSeek-V4.1-Flash-1017">DeepSeek V4.1 Flash 1017 — $0.18 in / $0.36 out per 1M</option><option value="GLM-5.2">GLM-5.2 — $1.16 in / $4.06 out per 1M</option><option value="Kimi-K2.5">Kimi K2.5 — $0.40 in / $2.09 out per 1M</option><option value="MiniMax-M2.7">MiniMax M2.7 — $0.38 in / $1.50 out per 1M</option><option value="qwen3-vl-plus">Qwen3 VL Plus — $0.11 in / $1.10 out per 1M</option><option value="qwen3.6-plus">Qwen3.6 Plus — $0.36 in / $2.14 out per 1M</option><option value="hy3">Hunyuan hy3 — $0.23 in / $0.90 out per 1M</option><option value="hy4-preview">Hunyuan hy4 Preview — $0.23 in / $0.90 out per 1M</option></select>
+          <div class="hint" id="calc-price">Input $0.18 / 1M · Output $0.36 / 1M</div>
+        </div>
+        <div class="field">
+          <label for="calc-in">Input tokens per request</label>
+          <input id="calc-in" type="number" min="0" step="100" value="2000">
+          <div class="hint">Prompt, system message, retrieved context and tool results.</div>
+        </div>
+        <div class="field">
+          <label for="calc-out">Output tokens per request</label>
+          <input id="calc-out" type="number" min="0" step="50" value="500">
+          <div class="hint">Generated answer, including reasoning tokens where applicable.</div>
+        </div>
+        <div class="field">
+          <label for="calc-req">Requests per day</label>
+          <input id="calc-req" type="number" min="0" step="10" value="1000">
+        </div>
+        <div class="field">
+          <label for="calc-days">Days per month</label>
+          <input id="calc-days" type="number" min="1" max="31" step="1" value="30">
+        </div>
+      </div>
+      <div class="calc-result">
+        <div class="small muted">Estimated monthly cost</div>
+        <div class="big" id="calc-month">$0.00</div>
+        <div class="row"><span>Cost per request</span><b id="calc-request">$0.00000</b></div>
+        <div class="row"><span>Cost per day</span><b id="calc-day">$0.00</b></div>
+        <div class="row"><span>Input tokens / month</span><b id="calc-in-total">0</b></div>
+        <div class="row"><span>Output tokens / month</span><b id="calc-out-total">0</b></div>
+        <div class="row"><span>Blended cost / 1M tokens</span><b id="calc-blended">$0.00</b></div>
+        <p class="calc-note">Estimates exclude taxes and retries. Prices are the published list prices and can change;
+        the live catalog is authoritative. This calculator does not send your inputs anywhere.</p>
+        <a class="btn btn-primary mt-2" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=calculator">Start with $5 of credit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container article" style="padding-top:0">
+    <h2>How token billing works</h2>
+    <p>Providers charge separately for input and output tokens. Input is everything you send: instructions, user
+    messages, retrieved documents and tool results. Output is everything the model generates. Output tokens usually
+    cost two to five times more because generation is the compute-heavy part.</p>
+    <p>To estimate a workload, multiply the input tokens per request by the input price per million, then add the
+    output tokens per request multiplied by the output price per million. Multiply by requests per day and days per
+    month for the monthly figure.</p>
+    <div class="callout"><strong>Example.</strong> 2,000 input and 500 output tokens on DeepSeek V4 Flash:
+    (2,000 ÷ 1,000,000 × $0.18) + (500 ÷ 1,000,000 × $0.36) = $0.00036 + $0.00018 = <strong>$0.00054 per request</strong>.
+    At 1,000 requests per day for 30 days, that is <strong>$16.20</strong>.</div>
+    <h2>Ways to reduce spend</h2>
+    <ul>
+      <li><strong>Route by difficulty.</strong> Send routine requests to a flash model and escalate only failures to a flagship model.</li>
+      <li><strong>Trim context.</strong> Retrieved documents and chat history are billed as input on every request; send only what the model needs.</li>
+      <li><strong>Cap output.</strong> Set a max token limit so a runaway generation does not dominate the bill.</li>
+      <li><strong>Batch when possible.</strong> Offline jobs can use a cheaper model without hurting user experience.</li>
+      <li><strong>Use the Day Pass for bursts.</strong> If one day will exceed roughly 20M blended tokens, the $5 pass is cheaper.</li>
+    </ul>
+    <p>For exact per-model prices, see the <a href="/apivolta/models/">model catalog</a> or the <a href="/apivolta/pricing/">pricing page</a>.</p>
+  </div>
+</section>
+
+<script>
+(function(){
+  var data = {"DeepSeek-V4-Flash": ["0.18", "0.36"], "DeepSeek-V4-Pro": ["0.67", "1.34"], "DeepSeek-V4.1-Flash": ["0.18", "0.36"], "GLM-5.3": ["1.16", "4.06"], "GLM-5.3-flash": ["0.12", "0.41"], "Kimi-K2.6": ["0.65", "2.68"], "Kimi-K2.7-Code": ["1.16", "4.81"], "Kimi-K3": ["3.34", "16.70"], "MiniMax-M3.1-Flash": ["0.10", "0.40"], "MiniMax-M2.5": ["0.24", "0.96"], "Qwen3.5-397B-A17B": ["0.36", "2.14"], "qwen3.7-max": ["1.34", "4.01"], "hy4": ["0.23", "0.90"], "DeepSeek-V4.1-Flash-1017": ["0.18", "0.36"], "GLM-5.2": ["1.16", "4.06"], "Kimi-K2.5": ["0.40", "2.09"], "MiniMax-M2.7": ["0.38", "1.50"], "qwen3-vl-plus": ["0.11", "1.10"], "qwen3.6-plus": ["0.36", "2.14"], "hy3": ["0.23", "0.90"], "hy4-preview": ["0.23", "0.90"]};
+  var sel=document.getElementById('calc-model'), pin=document.getElementById('calc-in'),
+      pout=document.getElementById('calc-out'), req=document.getElementById('calc-req'),
+      days=document.getElementById('calc-days'), price=document.getElementById('calc-price');
+  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+  function calc(){
+    var p=data[sel.value]||['0','0']; var i=parseFloat(pin.value)||0,o=parseFloat(pout.value)||0,
+        r=parseFloat(req.value)||0,d=parseFloat(days.value)||30;
+    price.textContent='Input $'+p[0]+' / 1M · Output $'+p[1]+' / 1M';
+    var per=(i/1e6)*parseFloat(p[0])+(o/1e6)*parseFloat(p[1]);
+    var day=per*r, month=day*d;
+    document.getElementById('calc-request').textContent='$'+per.toFixed(5);
+    document.getElementById('calc-day').textContent=fmt(day);
+    document.getElementById('calc-month').textContent=fmt(month);
+    document.getElementById('calc-in-total').textContent=(i*r*d).toLocaleString('en-US');
+    document.getElementById('calc-out-total').textContent=(o*r*d).toLocaleString('en-US');
+    var total=i+o; document.getElementById('calc-blended').textContent=total>0?fmt(per/(total/1e6)):fmt(0);
+  }
+  [sel,pin,pout,req,days].forEach(function(el){el.addEventListener('input',calc);el.addEventListener('change',calc);});
+  calc();
+})();
+</script>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Like the number? Put it to the test.</h2><p>Add $5 of credit, run the same workload and compare the invoice with this estimate.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=calculator_bottom" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=calculator_bottom" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zackery678.github.io/apivolta/sitemap.xml

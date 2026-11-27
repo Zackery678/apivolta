@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use the OpenAI SDK with DeepSeek, GLM &amp; Kimi | API Volta</title>
+<meta name="description" content="Change two lines to call DeepSeek, GLM, Kimi or Qwen with the official OpenAI SDK. Python and Node examples, streaming, model names and error handling.">
+<meta name="keywords" content="OpenAI SDK base_url, OpenAI Python SDK custom endpoint, OpenAI Node SDK baseURL, DeepSeek OpenAI SDK, GLM OpenAI compatible, Kimi OpenAI SDK, OpenAI compatible API tutorial, API Volta quickstart">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/guides/openai-sdk/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Use the OpenAI SDK with DeepSeek, GLM &amp; Kimi | API Volta">
+<meta property="og:description" content="Change two lines to call DeepSeek, GLM, Kimi or Qwen with the official OpenAI SDK. Python and Node examples, streaming, model names and error handling.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/guides/openai-sdk/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Use the OpenAI SDK with DeepSeek, GLM &amp; Kimi | API Volta">
+<meta name="twitter:description" content="Change two lines to call DeepSeek, GLM, Kimi or Qwen with the official OpenAI SDK. Python and Node examples, streaming, model names and error handling.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/apivolta/guides/"},{"@type":"ListItem","position":3,"name":"OpenAI SDK","item":"https://zackery678.github.io/apivolta/guides/openai-sdk/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a different SDK for each model?","acceptedAnswer":{"@type":"Answer","text":"No. Every model in the catalog is reachable through the same OpenAI-compatible endpoint. You change the model string, not the client library."}},{"@type":"Question","name":"Why do I get a 404 or “no available channel”?","acceptedAnswer":{"@type":"Answer","text":"The model alias is usually misspelled or the wrong case. Aliases are case-sensitive: use DeepSeek-V4-Flash, not deepseek-v4-flash. Copy the exact spelling from the catalog."}},{"@type":"Question","name":"Does streaming work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set stream=True and iterate over the chunks. The SSE format matches the OpenAI SDK's expectations, so existing streaming code works unchanged."}},{"@type":"Question","name":"Which endpoint should I use: chat completions or responses?","acceptedAnswer":{"@type":"Answer","text":"Both /v1/chat/completions and /v1/responses are exposed for the models that list them. Most existing code uses chat completions; new code can use the responses shape where supported."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/" class="active">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/guides/">Guides</a><span class="sep">/</span><span class="current">OpenAI SDK</span></nav>
+    <span class="eyebrow">Guide · 10 minutes</span>
+    <h1>Use the OpenAI SDK with any model in the catalog</h1>
+    <p class="lede">The official OpenAI SDK lets you override the base URL. That single feature is all you need:
+    point it at API Volta, keep your key in an environment variable and change the model name.</p>
+  </div>
+</section>
+
+<section class="article">
+  <div class="toc"><strong>On this page</strong><ol>
+    <li><a href="#install">Install and configure</a></li>
+    <li><a href="#python">Python example</a></li>
+    <li><a href="#node">Node example</a></li>
+    <li><a href="#stream">Streaming</a></li>
+    <li><a href="#errors">Error handling</a></li>
+    <li><a href="#models">Model names</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ol></div>
+
+  <h2 id="install">1. Install and configure</h2>
+  <p>Create an account and an API key in the API Volta dashboard. Add at least $5 of credit if you have not already.
+  Then install the SDK:</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Shell</span><button class="copy-btn" type="button" data-copy="sdk-install">Copy</button></div>
+  <pre><code id="sdk-install">pip install openai
+# or: npm install openai</code></pre>
+</div>
+  <p>Store the key in an environment variable instead of hard-coding it:</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Shell</span><button class="copy-btn" type="button" data-copy="sdk-env">Copy</button></div>
+  <pre><code id="sdk-env">export API_VOLTA_API_KEY=&quot;your-key-here&quot;
+# Windows PowerShell:
+# $env:API_VOLTA_API_KEY=&quot;your-key-here&quot;</code></pre>
+</div>
+  <div class="callout"><strong>Base URL:</strong> <code>https://app.apivolta.com/v1</code>. Keep the <code>/v1</code>
+  suffix. Some clients ask for the host only; if requests fail with a 404, try adding or removing <code>/v1</code>
+  to match that client's expectation.</div>
+
+  <h2 id="python">2. Python example</h2>
+  <p>Two changes from a standard OpenAI call: <code>base_url</code> and <code>model</code>.</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Python</span><button class="copy-btn" type="button" data-copy="sdk-python">Copy</button></div>
+  <pre><code id="sdk-python">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;API_VOLTA_API_KEY&quot;],
+    base_url=&quot;https://app.apivolta.com/v1&quot;,
+)
+
+response = client.chat.completions.create(
+    model=&quot;DeepSeek-V4-Flash&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a helpful assistant.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Summarise the CAP theorem in three bullets.&quot;},
+    ],
+    temperature=0.3,
+    max_tokens=300,
+)
+
+print(response.choices[0].message.content)</code></pre>
+</div>
+  <p>The response object keeps the familiar shape: <code>choices[0].message.content</code>, <code>usage</code> and
+  the rest. Your existing parsing code should not change.</p>
+
+  <h2 id="node">3. Node example</h2>
+  <p>The Node SDK uses <code>baseURL</code> (capital URL) instead of <code>base_url</code>.</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Node.js</span><button class="copy-btn" type="button" data-copy="sdk-node">Copy</button></div>
+  <pre><code id="sdk-node">import OpenAI from &quot;openai&quot;;
+
+const client = new OpenAI({
+  apiKey: process.env.API_VOLTA_API_KEY,
+  baseURL: &quot;https://app.apivolta.com/v1&quot;,
+});
+
+const response = await client.chat.completions.create({
+  model: &quot;GLM-5.3&quot;,
+  messages: [{ role: &quot;user&quot;, content: &quot;Write a SQL migration checklist.&quot; }],
+});
+
+console.log(response.choices[0].message.content);</code></pre>
+</div>
+
+  <h2 id="stream">4. Streaming</h2>
+  <p>Streaming is useful for chat UIs and long generations. Set <code>stream=True</code> and consume deltas as they
+  arrive. The API returns standard server-sent events.</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Python</span><button class="copy-btn" type="button" data-copy="sdk-stream">Copy</button></div>
+  <pre><code id="sdk-stream">stream = client.chat.completions.create(
+    model=&quot;Kimi-K2.6&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain RAG step by step.&quot;}],
+    stream=True,
+)
+
+for chunk in stream:
+    delta = chunk.choices[0].delta.content
+    if delta:
+        print(delta, end=&quot;&quot;, flush=True)</code></pre>
+</div>
+  <p>If your client shows an empty stream, check that the proxy between your app and API Volta does not buffer
+  <code>text/event-stream</code> responses.</p>
+
+  <h2 id="errors">5. Error handling</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Status</th><th>Likely cause</th><th>What to do</th></tr></thead>
+    <tbody>
+      <tr><td>401</td><td>Missing, revoked or malformed key</td><td>Recreate the key and confirm the <code>Authorization</code> header.</td></tr>
+      <tr><td>403</td><td>Key group does not have access to the model</td><td>Use a standard key; Day Pass keys only work with the Day Pass model.</td></tr>
+      <tr><td>404</td><td>Unknown model alias</td><td>Copy the exact alias from the catalog; check case and hyphens.</td></tr>
+      <tr><td>429</td><td>Rate or concurrency limit</td><td>Back off and retry; reduce parallel requests.</td></tr>
+      <tr><td>5xx</td><td>Upstream or gateway error</td><td>Retry with exponential backoff; check <code>/api/status</code>.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A simple retry policy is enough for most applications: retry 429 and 5xx up to three times with jitter, and do
+  not retry 401/403/404 without changing the request.</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Python</span><button class="copy-btn" type="button" data-copy="sdk-retry">Copy</button></div>
+  <pre><code id="sdk-retry">import time, random
+from openai import APIStatusError, RateLimitError
+
+def call_with_retry(**kwargs):
+    for attempt in range(4):
+        try:
+            return client.chat.completions.create(**kwargs)
+        except (RateLimitError, APIStatusError) as exc:
+            status = getattr(exc, &quot;status_code&quot;, 0)
+            if status not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+            time.sleep((2 ** attempt) + random.random())
+    raise RuntimeError(&quot;unreachable&quot;)</code></pre>
+</div>
+
+  <h2 id="models">6. Model names</h2>
+  <p>Use the exact aliases below. Prices are USD per 1M tokens.</p>
+  <div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th></tr></thead><tbody><tr><td><a href="/apivolta/models/deepseek-v4-flash/">DeepSeek V4 Flash</a></td><td class="num">$0.18</td><td class="num">$0.36</td></tr><tr><td><a href="/apivolta/models/deepseek-v4-pro/">DeepSeek V4 Pro</a></td><td class="num">$0.67</td><td class="num">$1.34</td></tr><tr><td><a href="/apivolta/models/deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a></td><td class="num">$0.18</td><td class="num">$0.36</td></tr><tr><td><a href="/apivolta/models/glm-5-3/">GLM-5.3</a></td><td class="num">$1.16</td><td class="num">$4.06</td></tr><tr><td><a href="/apivolta/models/glm-5-3-flash/">GLM-5.3 Flash</a></td><td class="num">$0.12</td><td class="num">$0.41</td></tr><tr><td><a href="/apivolta/models/kimi-k2-6/">Kimi K2.6</a></td><td class="num">$0.65</td><td class="num">$2.68</td></tr><tr><td><a href="/apivolta/models/kimi-k2-7-code/">Kimi K2.7 Code</a></td><td class="num">$1.16</td><td class="num">$4.81</td></tr><tr><td><a href="/apivolta/models/kimi-k3/">Kimi K3</a></td><td class="num">$3.34</td><td class="num">$16.70</td></tr><tr><td><a href="/apivolta/models/minimax-m3-1-flash/">MiniMax M3.1 Flash</a></td><td class="num">$0.10</td><td class="num">$0.40</td></tr><tr><td><a href="/apivolta/models/minimax-m2-5/">MiniMax M2.5</a></td><td class="num">$0.24</td><td class="num">$0.96</td></tr><tr><td><a href="/apivolta/models/qwen3-5-397b-a17b/">Qwen3.5 397B A17B</a></td><td class="num">$0.36</td><td class="num">$2.14</td></tr><tr><td><a href="/apivolta/models/qwen3-7-max/">Qwen3.7 Max</a></td><td class="num">$1.34</td><td class="num">$4.01</td></tr><tr><td><a href="/apivolta/models/hy4/">Hunyuan hy4</a></td><td class="num">$0.23</td><td class="num">$0.90</td></tr></tbody></table></div>
+
+  <h2 id="faq">FAQ</h2>
+  <div class="faq">
+<details><summary>Do I need a different SDK for each model?</summary><div class="answer"><p>No. Every model in the catalog is reachable through the same OpenAI-compatible endpoint. You change the <code>model</code> string, not the client library.</p></div></details>
+<details><summary>Why do I get a 404 or “no available channel”?</summary><div class="answer"><p>The model alias is usually misspelled or the wrong case. Aliases are case-sensitive: use <code>DeepSeek-V4-Flash</code>, not <code>deepseek-v4-flash</code>. Copy the exact spelling from the <a href="/apivolta/models/">catalog</a>.</p></div></details>
+<details><summary>Does streaming work?</summary><div class="answer"><p>Yes. Set <code>stream=True</code> and iterate over the chunks. The SSE format matches the OpenAI SDK's expectations, so existing streaming code works unchanged.</p></div></details>
+<details><summary>Which endpoint should I use: chat completions or responses?</summary><div class="answer"><p>Both <code>/v1/chat/completions</code> and <code>/v1/responses</code> are exposed for the models that list them. Most existing code uses chat completions; new code can use the responses shape where supported.</p></div></details>
+</div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Run your first request now</h2><p>Create a key, add $5 of credit and paste the Python example. No subscription required.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_openai_sdk" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_openai_sdk" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

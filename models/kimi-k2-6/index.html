@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kimi K2.6 API — Pricing, Context &amp; OpenAI-Compatible Access | API Volta</title>
+<meta name="description" content="Kimi K2.6 API through API Volta: $0.65 per 1M input tokens, $2.68 per 1M output tokens, 262K context. OpenAI-compatible endpoint, no subscription.">
+<meta name="keywords" content="Kimi K2.6 API, Kimi K2.6 pricing, Kimi K2.6 API key, Kimi K2.6 OpenAI compatible, Kimi K2.6 context window, cheap Kimi K2.6 API, Kimi K2.6 per 1M tokens">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/models/kimi-k2-6/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kimi K2.6 API — Pricing, Context &amp; OpenAI-Compatible Access | API Volta">
+<meta property="og:description" content="Kimi K2.6 API through API Volta: $0.65 per 1M input tokens, $2.68 per 1M output tokens, 262K context. OpenAI-compatible endpoint, no subscription.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/models/kimi-k2-6/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kimi K2.6 API — Pricing, Context &amp; OpenAI-Compatible Access | API Volta">
+<meta name="twitter:description" content="Kimi K2.6 API through API Volta: $0.65 per 1M input tokens, $2.68 per 1M output tokens, 262K context. OpenAI-compatible endpoint, no subscription.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Models","item":"/apivolta/models/"},{"@type":"ListItem","position":3,"name":"Kimi K2.6","item":"https://zackery678.github.io/apivolta/models/kimi-k2-6/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Kimi K2.6 cost?","acceptedAnswer":{"@type":"Answer","text":"Kimi K2.6 is priced at $0.65 per 1M input tokens and $2.68 per 1M output tokens. Prices are published in USD and billed from prepaid credit; there is no subscription required."}},{"@type":"Question","name":"What is the context window of Kimi K2.6?","acceptedAnswer":{"@type":"Answer","text":"The catalog lists a context window of 262,144 tokens. Effective limits can be lower for some request shapes; check the live model page for the current value."}},{"@type":"Question","name":"Is Kimi K2.6 OpenAI-compatible?","acceptedAnswer":{"@type":"Answer","text":"Yes. Call it through https://app.apivolta.com/v1 with the model alias Kimi-K2.6. The official OpenAI SDKs work without a custom client."}},{"@type":"Question","name":"Kimi K2.6 or K2.7 Code for programming?","acceptedAnswer":{"@type":"Answer","text":"K2.7 Code is tuned for repository work and tool use at a higher token price. K2.6 is the better general-purpose choice for long documents, research and mixed workloads."}},{"@type":"Question","name":"Can I use Kimi K2.6 with Cursor or Cline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both tools accept an OpenAI-compatible base URL. Follow the Cursor guide or the Cline guide, and use Kimi-K2.6 as the model name."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/" class="active">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/models/">Models</a><span class="sep">/</span><span class="current">Kimi K2.6</span></nav>
+    <div class="model-top" style="margin-bottom:6px"><img class="model-logo " src="/apivolta/assets/models/Kimi-K2.6.png" alt="Kimi K2.6 logo" width="42" height="42" loading="lazy"><div><div class="model-vendor">Moonshot AI · via API Volta</div><div class="small muted">Text · Code · Reasoning</div></div></div>
+    <h1>Kimi K2.6 API</h1>
+    <p class="lede">A balanced long-context model for research, writing and code. Call it through the same OpenAI-compatible endpoint you use for every other model in the catalog.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=model_kimi-k2-6">Get an API key</a>
+      <a class="btn btn-ghost" href="https://app.apivolta.com/pricing/Kimi-K2.6?utm_source=github_pages&utm_medium=referral&utm_campaign=model_kimi-k2-6" rel="noopener">View live model page</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="price-panel">
+      <div class="price-cell"><div class="label">Input</div><div class="value">$0.65</div><div class="sub">per 1M tokens</div></div>
+      <div class="price-cell"><div class="label">Output</div><div class="value">$2.68</div><div class="sub">per 1M tokens</div></div>
+      <div class="price-cell"><div class="label">Context window</div><div class="value">262,144</div><div class="sub">tokens</div></div>
+    </div>
+    <div class="split">
+      <div>
+        <h2>What Kimi K2.6 is good for</h2>
+        <p class="muted">Kimi K2.6 is built for work that spans many pages: contract review, literature synthesis, repository Q&amp;A and long-form drafting. The 256K window lets you keep source material in context instead of building an elaborate retrieval layer on day one.</p>
+        <div class="pill-row"><span class="pill">Text</span><span class="pill">Code</span><span class="pill">Reasoning</span></div>
+        <ul class="checklist">
+          <li>Model alias: <code>Kimi-K2.6</code></li>
+          <li>Endpoint: <code>https://app.apivolta.com/v1</code></li>
+          <li>Billing: prepaid credit, no subscription</li>
+          <li>Compatible with the official OpenAI SDKs</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Call Kimi K2.6</h2>
+        <div class="codeblock">
+  <div class="codeblock-head"><span>Python · OpenAI SDK</span><button class="copy-btn" type="button" data-copy="code-kimi-k2-6">Copy</button></div>
+  <pre><code id="code-kimi-k2-6">from openai import OpenAI
+
+client = OpenAI(
+    api_key=&quot;YOUR_API_VOLTA_KEY&quot;,
+    base_url=&quot;https://app.apivolta.com/v1&quot;,
+)
+
+response = client.chat.completions.create(
+    model=&quot;Kimi-K2.6&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a concise senior engineer.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this function for edge cases: ...&quot;},
+    ],
+)
+print(response.choices[0].message.content)</code></pre>
+</div>
+        <p class="small muted">Replace the key placeholder with a key from your API Volta dashboard. Model aliases are case-sensitive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Use cases</p><h2>Where teams use Kimi K2.6</h2></div>
+    <div class="grid grid-2"><div class="card"><h3>Long-document review</h3><p>Keep contracts, reports and research packs in a 256K context window.</p></div><div class="card"><h3>Research synthesis</h3><p>Combine many sources into a structured brief without an external retrieval stack.</p></div><div class="card"><h3>Repository Q&amp;A</h3><p>Ask questions across a codebase and trace how modules connect.</p></div><div class="card"><h3>Long-form writing</h3><p>Produce structured reports and documentation from large source sets.</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Cost examples</p>
+      <h2>What Kimi K2.6 costs in practice</h2>
+      <p>Estimates use the published input and output prices and assume a 4:1 input-to-output ratio. Your actual
+      mix determines the final bill.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Workload</th><th class="num">Input tokens</th><th class="num">Output tokens</th><th class="num">Estimated cost</th></tr></thead>
+      <tbody><tr><td>Small app / day</td><td class="num">2M</td><td class="num">0.5M</td><td class="num">$2.64</td></tr><tr><td>Growing app / day</td><td class="num">20M</td><td class="num">5M</td><td class="num">$26.40</td></tr><tr><td>Heavy pipeline / day</td><td class="num">100M</td><td class="num">25M</td><td class="num">$132.00</td></tr></tbody>
+    </table></div>
+    <p class="small muted mt-2">Want your own numbers? Use the <a href="/apivolta/tools/cost-calculator/">LLM API cost calculator</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Compare</p><h2>Kimi K2.6 vs related models</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Model</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th>Context</th></tr></thead>
+      <tbody><tr><td><a href="/apivolta/models/kimi-k2-7-code/">Kimi K2.7 Code</a></td><td class="num">$1.16</td><td class="num">$4.81</td><td>262K</td></tr><tr><td><a href="/apivolta/models/kimi-k3/">Kimi K3</a></td><td class="num">$3.34</td><td class="num">$16.70</td><td>262K</td></tr><tr><td><a href="/apivolta/models/deepseek-v4-pro/">DeepSeek V4 Pro</a></td><td class="num">$0.67</td><td class="num">$1.34</td><td>262K</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">FAQ</p><h2>Kimi K2.6 questions</h2></div>
+    <div class="faq">
+<details><summary>How much does Kimi K2.6 cost?</summary><div class="answer"><p>Kimi K2.6 is priced at <strong>$0.65 per 1M input tokens</strong> and <strong>$2.68 per 1M output tokens</strong>. Prices are published in USD and billed from prepaid credit; there is no subscription required.</p></div></details>
+<details><summary>What is the context window of Kimi K2.6?</summary><div class="answer"><p>The catalog lists a context window of <strong>262,144 tokens</strong>. Effective limits can be lower for some request shapes; check the live model page for the current value.</p></div></details>
+<details><summary>Is Kimi K2.6 OpenAI-compatible?</summary><div class="answer"><p>Yes. Call it through <code>https://app.apivolta.com/v1</code> with the model alias <code>Kimi-K2.6</code>. The official OpenAI SDKs work without a custom client.</p></div></details>
+<details><summary>Kimi K2.6 or K2.7 Code for programming?</summary><div class="answer"><p>K2.7 Code is tuned for repository work and tool use at a higher token price. K2.6 is the better general-purpose choice for long documents, research and mixed workloads.</p></div></details>
+<details><summary>Can I use Kimi K2.6 with Cursor or Cline?</summary><div class="answer"><p>Yes. Both tools accept an OpenAI-compatible base URL. Follow the <a href="/apivolta/guides/cursor/">Cursor guide</a> or the <a href="/apivolta/guides/cline/">Cline guide</a>, and use <code>Kimi-K2.6</code> as the model name.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Try Kimi K2.6 with prepaid credit</h2><p>Create an account, add credit and send your first request. No subscription and no sales call.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=model_kimi-k2-6" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=model_kimi-k2-6" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

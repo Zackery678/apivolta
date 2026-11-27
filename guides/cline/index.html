@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cline + DeepSeek API Setup: Step-by-Step Guide</title>
+<meta name="description" content="Connect Cline in VS Code to API Volta as an OpenAI Compatible provider. Base URL, API key, model ID and context window settings for DeepSeek, GLM and Kimi.">
+<meta name="keywords" content="Cline DeepSeek setup, Cline OpenAI compatible provider, Cline custom API, Cline VS Code tutorial, Cline API key, DeepSeek coding agent, Cline model ID">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/guides/cline/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cline + DeepSeek API Setup: Step-by-Step Guide">
+<meta property="og:description" content="Connect Cline in VS Code to API Volta as an OpenAI Compatible provider. Base URL, API key, model ID and context window settings for DeepSeek, GLM and Kimi.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/guides/cline/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cline + DeepSeek API Setup: Step-by-Step Guide">
+<meta name="twitter:description" content="Connect Cline in VS Code to API Volta as an OpenAI Compatible provider. Base URL, API key, model ID and context window settings for DeepSeek, GLM and Kimi.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/apivolta/guides/"},{"@type":"ListItem","position":3,"name":"Cline","item":"https://zackery678.github.io/apivolta/guides/cline/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which Cline provider should I choose?","acceptedAnswer":{"@type":"Answer","text":"Choose OpenAI Compatible. It exposes a base URL and model ID field, which is exactly what a gateway needs. Do not choose the official OpenAI provider unless you are using OpenAI's own API."}},{"@type":"Question","name":"What context window should I enter?","acceptedAnswer":{"@type":"Answer","text":"Use the model's catalog value: 131072 for DeepSeek V4 Flash, 262144 for DeepSeek V4 Pro, Kimi K2.6 or GLM-5.3. Entering a larger value than the model supports can cause truncated requests."}},{"@type":"Question","name":"Why does Cline fail on image attachments?","acceptedAnswer":{"@type":"Answer","text":"Enable image support only for vision-capable models such as Qwen3.5-397B-A17B or qwen3-vl-plus. Text-only models will reject image parts."}},{"@type":"Question","name":"Can Cline use the $5 Day Pass?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the Day Pass key only works with DeepSeek-V4.1-Flash-Unlimited. Configure that exact model ID while the pass is active; other model IDs will return 403."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/" class="active">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/guides/">Guides</a><span class="sep">/</span><span class="current">Cline</span></nav>
+    <span class="eyebrow">Guide · 8 minutes</span>
+    <h1>Cline + DeepSeek: an OpenAI-compatible coding agent</h1>
+    <p class="lede">Cline is an open coding agent for VS Code. It can read files, run commands and iterate on errors.
+    Connect it to API Volta and every request goes through one key and one published price list.</p>
+  </div>
+</section>
+
+<section class="article">
+  <h2>Step 1 — Install Cline</h2>
+  <p>Open the VS Code Extensions panel, search for <strong>Cline</strong> and install it. Reload VS Code if the Cline
+  icon does not appear in the activity bar.</p>
+
+  <h2>Step 2 — Create an API Volta key</h2>
+  <p>Sign in to API Volta, add credit and create an API key. Keep the key private; Cline stores it in VS Code's
+  secret storage, but screenshots and shared settings files can leak it.</p>
+
+  <h2>Step 3 — Configure the provider</h2>
+  <ol class="steps">
+    <li><h3>Open Cline settings</h3><p>Click the gear icon in the Cline panel.</p></li>
+    <li><h3>Set API Provider to “OpenAI Compatible”</h3><p>This reveals the base URL and model ID fields.</p></li>
+    <li><h3>Enter the base URL</h3><p><code>https://app.apivolta.com/v1</code></p></li>
+    <li><h3>Paste the API key</h3><p>Use the key from the API Volta dashboard.</p></li>
+    <li><h3>Enter the model ID</h3><p>Exactly as published, for example <code>DeepSeek-V4-Flash</code>.</p></li>
+    <li><h3>Set the context window</h3><p>131072 for DeepSeek V4 Flash; 262144 for DeepSeek V4 Pro or Kimi K2.6.</p></li>
+  </ol>
+
+  <h2>Step 4 — Run a small task first</h2>
+  <p>Ask Cline to explain a single file before letting it edit a repository. This verifies authentication and model
+  routing without spending tokens on a long agent loop.</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Python · equivalent request</span><button class="copy-btn" type="button" data-copy="cline-test">Copy</button></div>
+  <pre><code id="cline-test"># Cline will send a request similar to this:
+from openai import OpenAI
+client = OpenAI(api_key=&quot;YOUR_KEY&quot;, base_url=&quot;https://app.apivolta.com/v1&quot;)
+r = client.chat.completions.create(
+    model=&quot;DeepSeek-V4-Flash&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Explain src/config.py in 5 bullets.&quot;}],
+)
+print(r.choices[0].message.content)</code></pre>
+</div>
+  <p>If the task succeeds, try a scoped change: “Add a unit test for the parse_config function and run it.” Keep the
+  scope small until you have measured your token burn.</p>
+
+  <h2>Recommended models for Cline</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Model</th><th>Input / 1M</th><th>Output / 1M</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><code>MiniMax-M3.1-Flash</code></td><td>$0.10</td><td>$0.40</td><td>Cheapest; good for simple edits and file reads.</td></tr>
+      <tr><td><code>DeepSeek-V4-Flash</code></td><td>$0.18</td><td>$0.36</td><td>Best default balance of quality and cost.</td></tr>
+      <tr><td><code>DeepSeek-V4-Pro</code></td><td>$0.67</td><td>$1.34</td><td>Harder refactors and 256K context.</td></tr>
+      <tr><td><code>Kimi-K2.7-Code</code></td><td>$1.16</td><td>$4.81</td><td>Repository-level code and tool use.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Cost control for agent loops</h2>
+  <p>Coding agents re-read files and resend context on every turn, so input tokens dominate. Two practical controls:
+  keep the working set small (open only relevant files) and use a cheap model for routine steps. If a single day will
+  exceed roughly 20 million blended tokens, compare the <a href="/apivolta/day-pass/">$5 Day Pass</a> with metered billing.</p>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+<details><summary>Which Cline provider should I choose?</summary><div class="answer"><p>Choose <strong>OpenAI Compatible</strong>. It exposes a base URL and model ID field, which is exactly what a gateway needs. Do not choose the official OpenAI provider unless you are using OpenAI's own API.</p></div></details>
+<details><summary>What context window should I enter?</summary><div class="answer"><p>Use the model's catalog value: 131072 for DeepSeek V4 Flash, 262144 for DeepSeek V4 Pro, Kimi K2.6 or GLM-5.3. Entering a larger value than the model supports can cause truncated requests.</p></div></details>
+<details><summary>Why does Cline fail on image attachments?</summary><div class="answer"><p>Enable image support only for vision-capable models such as <code>Qwen3.5-397B-A17B</code> or <code>qwen3-vl-plus</code>. Text-only models will reject image parts.</p></div></details>
+<details><summary>Can Cline use the $5 Day Pass?</summary><div class="answer"><p>Yes, but the Day Pass key only works with <code>DeepSeek-V4.1-Flash-Unlimited</code>. Configure that exact model ID while the pass is active; other model IDs will return 403.</p></div></details>
+</div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Set up Cline with $5 of credit</h2><p>One key, exact model IDs and published prices. No subscription required.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_cline" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_cline" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

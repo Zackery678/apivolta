@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About API Volta — Independent AI API Gateway</title>
+<meta name="description" content="API Volta is an independent OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan models. Learn how it works, where it runs and what it does not promise.">
+<meta name="keywords" content="About API Volta, independent AI API gateway, OpenAI compatible gateway, AI model reseller, API Volta company, LLM API provider, API Volta infrastructure">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/about/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About API Volta — Independent AI API Gateway">
+<meta property="og:description" content="API Volta is an independent OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan models. Learn how it works, where it runs and what it does not promise.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/about/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About API Volta — Independent AI API Gateway">
+<meta name="twitter:description" content="API Volta is an independent OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan models. Learn how it works, where it runs and what it does not promise.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"About","item":"https://zackery678.github.io/apivolta/about/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><span class="current">About</span></nav>
+    <span class="eyebrow">Independent gateway · Since 2026</span>
+    <h1>One endpoint, a small catalog, published prices</h1>
+    <p class="lede">API Volta is built for teams that want access to Chinese and open-weight models without opening
+    six vendor accounts. It is deliberately small: a curated catalog, clear per-token prices and a prepaid balance.</p>
+  </div>
+</section>
+
+<section class="article">
+  <h2>What API Volta is</h2>
+  <p>API Volta is an independent API gateway. It accepts OpenAI-shaped requests, routes them to upstream model
+  providers and returns the response in the same shape. The catalog focuses on models from DeepSeek, Zhipu AI,
+  Moonshot AI, Alibaba Qwen, MiniMax and Tencent Hunyuan — 21 production entries at the time of writing.</p>
+  <p>The product is intentionally not a marketplace with hundreds of providers. A smaller catalog makes it possible
+  to publish a short price list, test each route and explain what each model is good for. If you need the widest
+  possible selection, a multi-provider marketplace may fit better; we say so on the
+  <a href="/apivolta/alternatives/openrouter/">OpenRouter comparison page</a>.</p>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>You create an account and add prepaid credit by card, PayPal, Apple Pay, WeChat Pay or USDT.</li>
+    <li>You create an API key in the dashboard.</li>
+    <li>Your client sends an OpenAI-compatible request to <code>https://app.apivolta.com/v1</code>.</li>
+    <li>The gateway authenticates the key, checks the balance, routes to the upstream model and records token usage.</li>
+    <li>The response returns in the OpenAI shape, including streaming deltas where requested.</li>
+  </ol>
+
+  <h2>Infrastructure</h2>
+  <p>The application runs on AWS Lightsail in the Oregon region, behind Caddy with HTTPS. PostgreSQL and Redis run on
+  the same private host. The database is backed up daily to object storage. Service health is exposed at
+  <code>/api/status</code>; there is no separate status page with a historical uptime chart.</p>
+  <div class="callout"><strong>What we do not promise.</strong> API Volta does not publish an enterprise SLA, does not
+  guarantee that every upstream model will be available at every moment, and does not claim affiliation with the
+  model vendors. Prices and catalog entries can change; the live catalog and checkout are authoritative.</div>
+
+  <h2>Pricing principles</h2>
+  <ul>
+    <li><strong>Publish the number.</strong> Input and output prices are shown per 1M tokens, not hidden behind credits.</li>
+    <li><strong>Prepaid, not postpaid.</strong> You cannot receive a surprise monthly invoice.</li>
+    <li><strong>No subscription required.</strong> Memberships are optional, not the default.</li>
+    <li><strong>Say when a flat pass wins.</strong> The $5 Day Pass has a published break-even instead of a vague “unlimited” claim.</li>
+  </ul>
+
+  <h2>Who runs it</h2>
+  <p>API Volta is operated by a small independent team. Support is handled by email at
+  <a href="mailto:support@apivolta.com">support@apivolta.com</a>. The service is not affiliated with, endorsed by or
+  sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent or OpenAI. Model names are trademarks of
+  their respective owners.</p>
+
+  <h2>Policies</h2>
+  <ul>
+    <li><a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=about" rel="noopener">Terms of Service</a></li>
+    <li><a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=about" rel="noopener">Privacy Policy</a></li>
+    <li><a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=about" rel="noopener">Refund Policy</a></li>
+  </ul>
+
+  <h2>Editorial note</h2>
+  <p>This GitHub Pages site is a marketing and educational resource. Account creation, payment, API keys and usage
+  happen on <a href="https://app.apivolta.com/?utm_source=github_pages&utm_medium=referral&utm_campaign=about" rel="noopener">app.apivolta.com</a>. Prices shown here are mirrored from the live catalog;
+  if they differ, the live catalog wins.</p>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>See the catalog for yourself</h2><p>Browse 21 models with published USD prices, or create an account and test with $5.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=about_bottom" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=about_bottom" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

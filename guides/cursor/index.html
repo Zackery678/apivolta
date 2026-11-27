@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Use DeepSeek in Cursor with a Custom API Endpoint</title>
+<meta name="description" content="Configure Cursor with an OpenAI-compatible base URL, add a DeepSeek or GLM model and start chatting. Exact settings, model names and troubleshooting.">
+<meta name="keywords" content="Cursor custom API endpoint, Cursor DeepSeek, Cursor OpenAI compatible, Cursor API key settings, use DeepSeek in Cursor, Cursor base URL override, Cursor alternative model">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/guides/cursor/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Use DeepSeek in Cursor with a Custom API Endpoint">
+<meta property="og:description" content="Configure Cursor with an OpenAI-compatible base URL, add a DeepSeek or GLM model and start chatting. Exact settings, model names and troubleshooting.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/guides/cursor/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Use DeepSeek in Cursor with a Custom API Endpoint">
+<meta name="twitter:description" content="Configure Cursor with an OpenAI-compatible base URL, add a DeepSeek or GLM model and start chatting. Exact settings, model names and troubleshooting.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/apivolta/guides/"},{"@type":"ListItem","position":3,"name":"Cursor","item":"https://zackery678.github.io/apivolta/guides/cursor/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Cursor support custom OpenAI-compatible endpoints?","acceptedAnswer":{"@type":"Answer","text":"Cursor exposes an OpenAI API key field and a base URL override in its model settings. Versions and plans differ, so check the current Cursor settings UI. API Volta works anywhere that override is available."}},{"@type":"Question","name":"Why does Cursor say the model is not available?","acceptedAnswer":{"@type":"Answer","text":"Cursor may validate model names against its own list. Add the exact alias as a custom model, for example DeepSeek-V4-Flash, and confirm the base URL ends in /v1."}},{"@type":"Question","name":"Do Cursor Tab completions use my custom endpoint?","acceptedAnswer":{"@type":"Answer","text":"Not necessarily. Cursor's proprietary completion features may use Cursor-hosted models regardless of the chat endpoint. The custom endpoint primarily affects chat and agent requests."}},{"@type":"Question","name":"What if my Cursor version has no base URL override?","acceptedAnswer":{"@type":"Answer","text":"Use Cline or Continue inside VS Code instead. Both support OpenAI-compatible providers directly; see the Cline guide."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/" class="active">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/guides/">Guides</a><span class="sep">/</span><span class="current">Cursor</span></nav>
+    <span class="eyebrow">Guide · 8 minutes</span>
+    <h1>Use DeepSeek, GLM or Kimi inside Cursor</h1>
+    <p class="lede">Cursor can send chat and agent requests to an OpenAI-compatible endpoint. Point it at API Volta,
+    add a model alias and keep one key for every model you use.</p>
+  </div>
+</section>
+
+<section class="article">
+  <div class="callout"><strong>Before you start:</strong> create an API Volta key and add credit. You will need the
+  base URL <code>https://app.apivolta.com/v1</code> and an exact model alias such as
+  <code>DeepSeek-V4-Flash</code>.</div>
+
+  <h2>Step 1 — Open Cursor's model settings</h2>
+  <p>Open Cursor Settings and find the Models section. The exact shortcut varies by platform; on Windows/Linux it is
+  commonly <code>Ctrl+Shift+J</code>, and the gear icon in the top-right also opens settings. Look for the OpenAI
+  API key field and the option to override the OpenAI base URL.</p>
+
+  <h2>Step 2 — Enter the API Volta key and base URL</h2>
+  <p>Paste your API Volta key into the OpenAI API key field. Enable the base URL override and enter:</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Base URL</span><button class="copy-btn" type="button" data-copy="cursor-base">Copy</button></div>
+  <pre><code id="cursor-base">https://app.apivolta.com/v1</code></pre>
+</div>
+  <p>If Cursor rejects the URL or requests return 404, try the host without the trailing <code>/v1</code>, then
+  switch back. Different Cursor builds normalize this field differently.</p>
+
+  <h2>Step 3 — Add the model</h2>
+  <p>Add a custom model name using the exact catalog alias. Good starting points:</p>
+  <ul>
+    <li><code>DeepSeek-V4-Flash</code> — cheapest general coding model at $0.18 / $0.36 per 1M tokens</li>
+    <li><code>DeepSeek-V4-Pro</code> — stronger reasoning and a 256K context window</li>
+    <li><code>Kimi-K2.7-Code</code> — code-specialised with tool use</li>
+    <li><code>GLM-5.3</code> — bilingual reasoning and structured output</li>
+  </ul>
+  <p>Aliases are case-sensitive. <code>deepseek-v4-flash</code> is not the same as <code>DeepSeek-V4-Flash</code>.</p>
+
+  <h2>Step 4 — Test with a real request</h2>
+  <p>Open a chat and ask a question that requires reading a file from your project. If the response arrives, the
+  endpoint is working. If it fails, check the status code:</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Symptom</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>401 Unauthorized</td><td>Re-copy the key; confirm no whitespace or “Bearer” prefix was added twice.</td></tr>
+      <tr><td>404 / model not found</td><td>Check the alias case and whether the base URL includes <code>/v1</code>.</td></tr>
+      <tr><td>429</td><td>Reduce parallel agent requests or wait for the limit window to reset.</td></tr>
+      <tr><td>Empty or broken stream</td><td>Disable any local proxy that buffers event streams.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>What works and what may not</h2>
+  <p>Chat and agent requests generally work through the OpenAI-compatible path. Cursor-specific features such as
+  Tab completions, inline edit predictions and some plan-gated models may still use Cursor's own backend. Treat the
+  custom endpoint as a way to choose the chat/agent model, not as a full replacement for every Cursor feature.</p>
+  <p>If you need a fully open agent loop, Cline exposes every request to your configured provider and is a better
+  fit for auditing token usage. See the <a href="/apivolta/guides/cline/">Cline guide</a>.</p>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+<details><summary>Does Cursor support custom OpenAI-compatible endpoints?</summary><div class="answer"><p>Cursor exposes an OpenAI API key field and a base URL override in its model settings. Versions and plans differ, so check the current Cursor settings UI. API Volta works anywhere that override is available.</p></div></details>
+<details><summary>Why does Cursor say the model is not available?</summary><div class="answer"><p>Cursor may validate model names against its own list. Add the exact alias as a custom model, for example <code>DeepSeek-V4-Flash</code>, and confirm the base URL ends in <code>/v1</code>.</p></div></details>
+<details><summary>Do Cursor Tab completions use my custom endpoint?</summary><div class="answer"><p>Not necessarily. Cursor's proprietary completion features may use Cursor-hosted models regardless of the chat endpoint. The custom endpoint primarily affects chat and agent requests.</p></div></details>
+<details><summary>What if my Cursor version has no base URL override?</summary><div class="answer"><p>Use Cline or Continue inside VS Code instead. Both support OpenAI-compatible providers directly; see the <a href="/apivolta/guides/cline/">Cline guide</a>.</p></div></details>
+</div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Need a key for Cursor?</h2><p>Create an account, add $5 of credit and copy a key. Then paste it into Cursor&#x27;s OpenAI key field.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_cursor" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_cursor" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

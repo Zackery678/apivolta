@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLM-5.3 API — Pricing, Context &amp; OpenAI-Compatible Access | API Volta</title>
+<meta name="description" content="GLM-5.3 API through API Volta: $1.16 per 1M input tokens, $4.06 per 1M output tokens, 262K context. OpenAI-compatible endpoint, no subscription.">
+<meta name="keywords" content="GLM-5.3 API, GLM-5.3 pricing, GLM-5.3 API key, GLM-5.3 OpenAI compatible, GLM-5.3 context window, cheap GLM-5.3 API, GLM-5.3 per 1M tokens">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/models/glm-5-3/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GLM-5.3 API — Pricing, Context &amp; OpenAI-Compatible Access | API Volta">
+<meta property="og:description" content="GLM-5.3 API through API Volta: $1.16 per 1M input tokens, $4.06 per 1M output tokens, 262K context. OpenAI-compatible endpoint, no subscription.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/models/glm-5-3/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GLM-5.3 API — Pricing, Context &amp; OpenAI-Compatible Access | API Volta">
+<meta name="twitter:description" content="GLM-5.3 API through API Volta: $1.16 per 1M input tokens, $4.06 per 1M output tokens, 262K context. OpenAI-compatible endpoint, no subscription.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Models","item":"/apivolta/models/"},{"@type":"ListItem","position":3,"name":"GLM-5.3","item":"https://zackery678.github.io/apivolta/models/glm-5-3/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does GLM-5.3 cost?","acceptedAnswer":{"@type":"Answer","text":"GLM-5.3 is priced at $1.16 per 1M input tokens and $4.06 per 1M output tokens. Prices are published in USD and billed from prepaid credit; there is no subscription required."}},{"@type":"Question","name":"What is the context window of GLM-5.3?","acceptedAnswer":{"@type":"Answer","text":"The catalog lists a context window of 262,144 tokens. Effective limits can be lower for some request shapes; check the live model page for the current value."}},{"@type":"Question","name":"Is GLM-5.3 OpenAI-compatible?","acceptedAnswer":{"@type":"Answer","text":"Yes. Call it through https://app.apivolta.com/v1 with the model alias GLM-5.3. The official OpenAI SDKs work without a custom client."}},{"@type":"Question","name":"How does GLM-5.3 differ from GLM-5.3 Flash?","acceptedAnswer":{"@type":"Answer","text":"GLM-5.3 is the flagship with reasoning and structured-output strengths at $1.16 / $4.06 per 1M tokens. GLM-5.3 Flash is about one-tenth the price at $0.12 / $0.41 and is aimed at high-volume, lower-complexity traffic."}},{"@type":"Question","name":"Can I use GLM-5.3 with Cursor or Cline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both tools accept an OpenAI-compatible base URL. Follow the Cursor guide or the Cline guide, and use GLM-5.3 as the model name."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/" class="active">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/models/">Models</a><span class="sep">/</span><span class="current">GLM-5.3</span></nav>
+    <div class="model-top" style="margin-bottom:6px"><img class="model-logo " src="/apivolta/assets/models/GLM-5.3.png" alt="GLM-5.3 logo" width="42" height="42" loading="lazy"><div><div class="model-vendor">Zhipu AI · via API Volta</div><div class="small muted">Text · Code · Reasoning · Structured output</div></div></div>
+    <h1>GLM-5.3 API</h1>
+    <p class="lede">Zhipu&#x27;s flagship general model for reasoning, code and structured output. Call it through the same OpenAI-compatible endpoint you use for every other model in the catalog.</p>
+    <div class="btn-row">
+      <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=model_glm-5-3">Get an API key</a>
+      <a class="btn btn-ghost" href="https://app.apivolta.com/pricing/GLM-5.3?utm_source=github_pages&utm_medium=referral&utm_campaign=model_glm-5-3" rel="noopener">View live model page</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="price-panel">
+      <div class="price-cell"><div class="label">Input</div><div class="value">$1.16</div><div class="sub">per 1M tokens</div></div>
+      <div class="price-cell"><div class="label">Output</div><div class="value">$4.06</div><div class="sub">per 1M tokens</div></div>
+      <div class="price-cell"><div class="label">Context window</div><div class="value">262,144</div><div class="sub">tokens</div></div>
+    </div>
+    <div class="split">
+      <div>
+        <h2>What GLM-5.3 is good for</h2>
+        <p class="muted">GLM-5.3 is a strong choice for bilingual Chinese/English products, function-calling agents and workflows that need dependable JSON. The 256K context window leaves room for long system prompts and retrieved documents.</p>
+        <div class="pill-row"><span class="pill">Text</span><span class="pill">Code</span><span class="pill">Reasoning</span><span class="pill">Structured output</span></div>
+        <ul class="checklist">
+          <li>Model alias: <code>GLM-5.3</code></li>
+          <li>Endpoint: <code>https://app.apivolta.com/v1</code></li>
+          <li>Billing: prepaid credit, no subscription</li>
+          <li>Compatible with the official OpenAI SDKs</li>
+        </ul>
+      </div>
+      <div>
+        <h2>Call GLM-5.3</h2>
+        <div class="codeblock">
+  <div class="codeblock-head"><span>Python · OpenAI SDK</span><button class="copy-btn" type="button" data-copy="code-glm-5-3">Copy</button></div>
+  <pre><code id="code-glm-5-3">from openai import OpenAI
+
+client = OpenAI(
+    api_key=&quot;YOUR_API_VOLTA_KEY&quot;,
+    base_url=&quot;https://app.apivolta.com/v1&quot;,
+)
+
+response = client.chat.completions.create(
+    model=&quot;GLM-5.3&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;You are a concise senior engineer.&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Review this function for edge cases: ...&quot;},
+    ],
+)
+print(response.choices[0].message.content)</code></pre>
+</div>
+        <p class="small muted">Replace the key placeholder with a key from your API Volta dashboard. Model aliases are case-sensitive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Use cases</p><h2>Where teams use GLM-5.3</h2></div>
+    <div class="grid grid-2"><div class="card"><h3>Bilingual products</h3><p>Serve Chinese and English users with one model family and consistent prompting.</p></div><div class="card"><h3>Tool-calling agents</h3><p>Define tools and let the model plan calls across multi-step workflows.</p></div><div class="card"><h3>Structured output</h3><p>Produce JSON for downstream systems with a 256K context window for source material.</p></div><div class="card"><h3>Code and reasoning</h3><p>Handle code review, data analysis and technical writing that benefits from deeper reasoning.</p></div></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Cost examples</p>
+      <h2>What GLM-5.3 costs in practice</h2>
+      <p>Estimates use the published input and output prices and assume a 4:1 input-to-output ratio. Your actual
+      mix determines the final bill.</p>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Workload</th><th class="num">Input tokens</th><th class="num">Output tokens</th><th class="num">Estimated cost</th></tr></thead>
+      <tbody><tr><td>Small app / day</td><td class="num">2M</td><td class="num">0.5M</td><td class="num">$4.35</td></tr><tr><td>Growing app / day</td><td class="num">20M</td><td class="num">5M</td><td class="num">$43.50</td></tr><tr><td>Heavy pipeline / day</td><td class="num">100M</td><td class="num">25M</td><td class="num">$217.50</td></tr></tbody>
+    </table></div>
+    <p class="small muted mt-2">Want your own numbers? Use the <a href="/apivolta/tools/cost-calculator/">LLM API cost calculator</a>.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Compare</p><h2>GLM-5.3 vs related models</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Model</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th>Context</th></tr></thead>
+      <tbody><tr><td><a href="/apivolta/models/glm-5-3-flash/">GLM-5.3 Flash</a></td><td class="num">$0.12</td><td class="num">$0.41</td><td>131K</td></tr><tr><td><a href="/apivolta/models/deepseek-v4-pro/">DeepSeek V4 Pro</a></td><td class="num">$0.67</td><td class="num">$1.34</td><td>262K</td></tr><tr><td><a href="/apivolta/models/qwen3-7-max/">Qwen3.7 Max</a></td><td class="num">$1.34</td><td class="num">$4.01</td><td>262K</td></tr></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">FAQ</p><h2>GLM-5.3 questions</h2></div>
+    <div class="faq">
+<details><summary>How much does GLM-5.3 cost?</summary><div class="answer"><p>GLM-5.3 is priced at <strong>$1.16 per 1M input tokens</strong> and <strong>$4.06 per 1M output tokens</strong>. Prices are published in USD and billed from prepaid credit; there is no subscription required.</p></div></details>
+<details><summary>What is the context window of GLM-5.3?</summary><div class="answer"><p>The catalog lists a context window of <strong>262,144 tokens</strong>. Effective limits can be lower for some request shapes; check the live model page for the current value.</p></div></details>
+<details><summary>Is GLM-5.3 OpenAI-compatible?</summary><div class="answer"><p>Yes. Call it through <code>https://app.apivolta.com/v1</code> with the model alias <code>GLM-5.3</code>. The official OpenAI SDKs work without a custom client.</p></div></details>
+<details><summary>How does GLM-5.3 differ from GLM-5.3 Flash?</summary><div class="answer"><p>GLM-5.3 is the flagship with reasoning and structured-output strengths at $1.16 / $4.06 per 1M tokens. GLM-5.3 Flash is about one-tenth the price at $0.12 / $0.41 and is aimed at high-volume, lower-complexity traffic.</p></div></details>
+<details><summary>Can I use GLM-5.3 with Cursor or Cline?</summary><div class="answer"><p>Yes. Both tools accept an OpenAI-compatible base URL. Follow the <a href="/apivolta/guides/cursor/">Cursor guide</a> or the <a href="/apivolta/guides/cline/">Cline guide</a>, and use <code>GLM-5.3</code> as the model name.</p></div></details>
+</div>
+  </div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Try GLM-5.3 with prepaid credit</h2><p>Create an account, add credit and send your first request. No subscription and no sales call.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=model_glm-5-3" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=model_glm-5-3" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

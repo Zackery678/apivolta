@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Open WebUI to an OpenAI-Compatible API Gateway</title>
+<meta name="description" content="Run Open WebUI with Docker and connect it to API Volta. Add the base URL and key, load the model list and start chatting with DeepSeek, GLM, Kimi or Qwen.">
+<meta name="keywords" content="Open WebUI API connection, Open WebUI OpenAI compatible, Open WebUI Docker, Open WebUI custom model, self-hosted chat UI, DeepSeek Open WebUI, Open WebUI API key">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/guides/open-webui/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Connect Open WebUI to an OpenAI-Compatible API Gateway">
+<meta property="og:description" content="Run Open WebUI with Docker and connect it to API Volta. Add the base URL and key, load the model list and start chatting with DeepSeek, GLM, Kimi or Qwen.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/guides/open-webui/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connect Open WebUI to an OpenAI-Compatible API Gateway">
+<meta name="twitter:description" content="Run Open WebUI with Docker and connect it to API Volta. Add the base URL and key, load the model list and start chatting with DeepSeek, GLM, Kimi or Qwen.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/apivolta/guides/"},{"@type":"ListItem","position":3,"name":"Open WebUI","item":"https://zackery678.github.io/apivolta/guides/open-webui/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Open WebUI cannot see any models. What should I check?","acceptedAnswer":{"@type":"Answer","text":"Confirm the base URL ends in /v1, the key is valid and the connection is enabled. Click the refresh icon next to the connection. If the container has no outbound internet access, it cannot reach app.apivolta.com."}},{"@type":"Question","name":"Should I use the OpenAI connection type?","acceptedAnswer":{"@type":"Answer","text":"Yes. API Volta implements the OpenAI chat completions shape, so the standard OpenAI connection works. Do not use the Ollama connection type for a hosted gateway."}},{"@type":"Question","name":"Why do image uploads fail?","acceptedAnswer":{"@type":"Answer","text":"Only some catalog models accept images. Use Qwen3.5-397B-A17B or qwen3-vl-plus and make sure the model is selected in Open WebUI's model list."}},{"@type":"Question","name":"Is my data sent to Open WebUI's servers?","acceptedAnswer":{"@type":"Answer","text":"Open WebUI is self-hosted in your Docker environment. Requests go from your container to API Volta and then to the upstream model provider. Review both privacy policies before sending sensitive data."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/" class="active">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/guides/">Guides</a><span class="sep">/</span><span class="current">Open WebUI</span></nav>
+    <span class="eyebrow">Guide · 10 minutes</span>
+    <h1>Connect Open WebUI to API Volta</h1>
+    <p class="lede">Open WebUI gives you a ChatGPT-style interface on your own machine. Point its OpenAI connection
+    at API Volta and every catalog model appears in the model picker.</p>
+  </div>
+</section>
+
+<section class="article">
+  <h2>Step 1 — Start Open WebUI</h2>
+  <p>The official Docker image is the fastest route. This command stores data in a named volume so chats survive
+  container restarts:</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Shell · Docker</span><button class="copy-btn" type="button" data-copy="webui-docker">Copy</button></div>
+  <pre><code id="webui-docker">docker run -d -p 3000:8080 \
+  -v open-webui:/app/backend/data \
+  --name open-webui \
+  --restart always \
+  ghcr.io/open-webui/open-webui:main</code></pre>
+</div>
+  <p>Open <code>http://localhost:3000</code> and create the first admin account. The first account becomes the
+  administrator.</p>
+
+  <h2>Step 2 — Add the API connection</h2>
+  <ol class="steps">
+    <li><h3>Open Admin settings</h3><p>Click your profile avatar → Admin Panel → Settings → Connections.</p></li>
+    <li><h3>Add an OpenAI connection</h3><p>Use the OpenAI API section, not Ollama.</p></li>
+    <li><h3>Set the URL</h3><p><code>https://app.apivolta.com/v1</code></p></li>
+    <li><h3>Paste the API key</h3><p>Use a key from the API Volta dashboard. A $5 credit top-up is enough to test.</p></li>
+    <li><h3>Save and refresh</h3><p>The model list should populate with the catalog. Select a model and send a test message.</p></li>
+  </ol>
+
+  <h2>Step 3 — Pick a model</h2>
+  <p>Open WebUI lists the models exposed by the key. If the list is long, start with these:</p>
+  <ul>
+    <li><strong>DeepSeek-V4-Flash</strong> — general chat and code at $0.18 / $0.36 per 1M tokens</li>
+    <li><strong>MiniMax-M3.1-Flash</strong> — cheapest at $0.10 / $0.40</li>
+    <li><strong>Kimi-K2.6</strong> — long documents with a 256K context window</li>
+    <li><strong>Qwen3.5-397B-A17B</strong> — vision and multilingual input</li>
+  </ul>
+  <div class="callout"><strong>Docker networking note.</strong> Because API Volta is a public HTTPS endpoint, the
+  container does not need host networking or a special DNS entry. If your environment forces all outbound traffic
+  through a proxy, configure <code>HTTPS_PROXY</code> for the container.</div>
+
+  <h2>Step 4 — Control spend</h2>
+  <p>Open WebUI can generate long conversations, and every turn resends the history as input tokens. Set a max
+  output length in the model settings and start a new chat when the context gets stale. For a one-day intensive
+  session, the <a href="/apivolta/day-pass/">$5 Day Pass</a> may be cheaper than metered usage.</p>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+<details><summary>Open WebUI cannot see any models. What should I check?</summary><div class="answer"><p>Confirm the base URL ends in <code>/v1</code>, the key is valid and the connection is enabled. Click the refresh icon next to the connection. If the container has no outbound internet access, it cannot reach app.apivolta.com.</p></div></details>
+<details><summary>Should I use the OpenAI connection type?</summary><div class="answer"><p>Yes. API Volta implements the OpenAI chat completions shape, so the standard OpenAI connection works. Do not use the Ollama connection type for a hosted gateway.</p></div></details>
+<details><summary>Why do image uploads fail?</summary><div class="answer"><p>Only some catalog models accept images. Use <code>Qwen3.5-397B-A17B</code> or <code>qwen3-vl-plus</code> and make sure the model is selected in Open WebUI's model list.</p></div></details>
+<details><summary>Is my data sent to Open WebUI&#x27;s servers?</summary><div class="answer"><p>Open WebUI is self-hosted in your Docker environment. Requests go from your container to API Volta and then to the upstream model provider. Review both privacy policies before sending sensitive data.</p></div></details>
+</div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Try it with a $5 balance</h2><p>Create a key, paste it into Open WebUI and compare models without changing your UI.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_openwebui" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_openwebui" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

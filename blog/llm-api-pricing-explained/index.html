@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM API Pricing Explained: Input, Output &amp; Real Monthly Cost</title>
+<meta name="description" content="Per-million-token pricing looks simple until context, retries and output length enter the picture. A practical guide to estimating what an AI feature actually costs per month.">
+<meta name="keywords" content="LLM API pricing explained, input vs output tokens, cost per million tokens, AI API monthly cost, token billing, LLM cost estimation, prompt tokens vs completion tokens">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/blog/llm-api-pricing-explained/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LLM API Pricing Explained: Input, Output &amp; Real Monthly Cost">
+<meta property="og:description" content="Per-million-token pricing looks simple until context, retries and output length enter the picture. A practical guide to estimating what an AI feature actually costs per month.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/blog/llm-api-pricing-explained/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LLM API Pricing Explained: Input, Output &amp; Real Monthly Cost">
+<meta name="twitter:description" content="Per-million-token pricing looks simple until context, retries and output length enter the picture. A practical guide to estimating what an AI feature actually costs per month.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Blog","item":"/apivolta/blog/"},{"@type":"ListItem","position":3,"name":"Pricing","item":"https://zackery678.github.io/apivolta/blog/llm-api-pricing-explained/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"LLM API Pricing Explained: Input, Output & Real Monthly Cost","description":"Per-million-token pricing looks simple until context, retries and output length enter the picture. A practical guide to estimating what an AI feature actually costs per month.","datePublished":"2026-11-27","dateModified":"2026-11-27","author":{"@type":"Organization","name":"API Volta"},"publisher":{"@type":"Organization","name":"API Volta","logo":{"@type":"ImageObject","url":"https://app.apivolta.com/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://zackery678.github.io/apivolta/blog/llm-api-pricing-explained/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are input and output tokens billed at the same rate?","acceptedAnswer":{"@type":"Answer","text":"No. Output is usually more expensive. Each model lists separate input and output prices per 1M tokens."}},{"@type":"Question","name":"Does a longer conversation cost more?","acceptedAnswer":{"@type":"Answer","text":"Yes. Most chat APIs resend the conversation history on every turn, so input tokens grow as the chat continues."}},{"@type":"Question","name":"How do I get the exact token count?","acceptedAnswer":{"@type":"Answer","text":"Read the usage object in the API response. It reports prompt, completion and total tokens for each request."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/" class="active">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/blog/">Blog</a><span class="sep">/</span><span class="current">Pricing</span></nav>
+    <span class="eyebrow">Pricing · 2026-11-27</span>
+    <h1>LLM API Pricing Explained: Input, Output & Real Monthly Cost</h1>
+    <p class="lede">Per-million-token pricing looks simple until context, retries and output length enter the picture. A practical guide to estimating what an AI feature actually costs per month.</p>
+  </div>
+</section>
+<section class="article">
+  <div class="meta"><span>By API Volta</span><span>Updated 2026-11-27</span><span>5 min read</span></div>
+  
+<p class="lead">Every LLM invoice comes down to two numbers: how many tokens went in and how many came out. The
+complications are everything around them — conversation history, retrieved documents, retries, tool output and the
+fact that output usually costs several times more than input.</p>
+
+<h2>The basic unit</h2>
+<p>Prices are quoted in USD per 1,000,000 tokens. A token is roughly three-quarters of an English word, or about
+four characters. The exact tokenizer varies by model, but for estimation, 1,000 tokens ≈ 750 words is close enough.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Model</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Blended 4:1</th></tr></thead>
+  <tbody>
+    <tr><td>MiniMax M3.1 Flash</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.16</td></tr>
+    <tr><td>GLM-5.3 Flash</td><td class="num">$0.12</td><td class="num">$0.41</td><td class="num">$0.178</td></tr>
+    <tr><td>DeepSeek V4 Flash</td><td class="num">$0.18</td><td class="num">$0.36</td><td class="num">$0.216</td></tr>
+    <tr><td>DeepSeek V4 Pro</td><td class="num">$0.67</td><td class="num">$1.34</td><td class="num">$0.804</td></tr>
+    <tr><td>Kimi K2.6</td><td class="num">$0.65</td><td class="num">$2.68</td><td class="num">$1.056</td></tr>
+    <tr><td>GLM-5.3</td><td class="num">$1.16</td><td class="num">$4.06</td><td class="num">$1.74</td></tr>
+  </tbody>
+</table></div>
+<p>The blended column assumes 80% input and 20% output: <code>0.8 × input + 0.2 × output</code>. Your mix will differ,
+but it is a useful single number for comparing models.</p>
+
+<h2>Why output costs more</h2>
+<p>Generating tokens is sequential and compute-heavy; reading a prompt can be parallelised. Providers price output
+higher to reflect that. The ratio matters: a model with cheap input but expensive output can be more expensive than
+it looks for chatty applications.</p>
+<p>Example: 2,000 input and 500 output tokens.</p>
+<ul>
+  <li><strong>DeepSeek V4 Flash:</strong> 2,000/1M × $0.18 + 500/1M × $0.36 = $0.00036 + $0.00018 = <strong>$0.00054</strong></li>
+  <li><strong>GLM-5.3:</strong> 2,000/1M × $1.16 + 500/1M × $4.06 = $0.00232 + $0.00203 = <strong>$0.00435</strong></li>
+</ul>
+<p>The same request costs about 8x more on GLM-5.3. At 1,000 requests per day, that is $0.54 versus $4.35 per day,
+or $16.20 versus $130.50 per month.</p>
+
+<h2>Five things that inflate a bill</h2>
+<ol>
+  <li><strong>Conversation history.</strong> Every turn resends the previous messages. A 20-turn chat can send far more input than the user typed.</li>
+  <li><strong>Retrieved context.</strong> RAG pipelines often send several documents per question. Five 1,000-token chunks add 5,000 input tokens per call.</li>
+  <li><strong>Retries.</strong> A schema failure that triggers two retries triples the input cost for that request.</li>
+  <li><strong>Verbose output.</strong> Long explanations, chain-of-thought and tool-call arguments are billed as output.</li>
+  <li><strong>Agent loops.</strong> A coding agent may make dozens of calls per task, each carrying a growing context.</li>
+</ol>
+
+<h2>How to estimate monthly spend</h2>
+<p>Use this formula:</p>
+<pre><code>monthly = (input tokens per request ÷ 1,000,000 × input price
+         + output tokens per request ÷ 1,000,000 × output price)
+         × requests per day × days per month</code></pre>
+<p>Start with measured numbers, not guesses: log one week of <code>usage</code> from real requests, then extrapolate.
+The <a href="/apivolta/tools/cost-calculator/">API Volta cost calculator</a> does the arithmetic for every model in the catalog.</p>
+
+<h2>When a flat day pass wins</h2>
+<p>Metered pricing is efficient for steady, low-volume usage. For a burst — an agent running all day, a batch
+migration, an evaluation sweep — a flat pass can be cheaper and easier to budget. API Volta's
+<a href="/apivolta/day-pass/">$5 Day Pass</a> covers unlimited tokens on one DeepSeek model for 24 hours; the break-even is
+roughly 20–22 million blended tokens per day.</p>
+
+<h2>The takeaway</h2>
+<p>Compare models on a blended cost that reflects your input/output mix, include retries and context growth, and
+measure a real week before committing. A model that looks 10x cheaper per token can lose its advantage if it needs
+three attempts or produces longer answers.</p>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+<details><summary>Are input and output tokens billed at the same rate?</summary><div class="answer"><p>No. Output is usually more expensive. Each model lists separate input and output prices per 1M tokens.</p></div></details>
+<details><summary>Does a longer conversation cost more?</summary><div class="answer"><p>Yes. Most chat APIs resend the conversation history on every turn, so input tokens grow as the chat continues.</p></div></details>
+<details><summary>How do I get the exact token count?</summary><div class="answer"><p>Read the <code>usage</code> object in the API response. It reports prompt, completion and total tokens for each request.</p></div></details>
+</div>
+  <p class="small muted">Prices referenced in this article are the published USD list prices as of 2026-11-27 and may
+  change. The live catalog on app.apivolta.com is authoritative.</p>
+</section>
+<section class="section-tight"><div class="container"><h2>Keep reading</h2><div class="grid grid-3"><a class="card" href="/apivolta/blog/cheapest-llm-api-for-coding-agents/"><span class="tag">Cost</span><h3 class="mt-2">Cheapest LLM APIs for Coding Agents: A Cost Breakdown</h3><p>What a coding agent actually costs per day across 10 models, with token math, routing strategies and the break-even point for a $5 Day Pass.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/deepseek-v4-flash-vs-pro/"><span class="tag">Comparison</span><h3 class="mt-2">DeepSeek V4 Flash vs V4 Pro: Price, Context & Use Cases</h3><p>A practical comparison of DeepSeek V4 Flash and V4 Pro: token prices, context windows, when the premium pays off, and worked cost examples.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/what-is-an-openai-compatible-api/"><span class="tag">Explainer</span><h3 class="mt-2">What Is an OpenAI-Compatible API?</h3><p>A plain-English explanation of OpenAI-compatible endpoints, what works, what differs, and how to evaluate a gateway before migrating.</p><span class="more">Read →</span></a></div></div></section>
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Try the models in this article</h2><p>Add $5 of credit, run your own prompts and compare the real invoice with the estimates.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_llm-api-pricing-explained" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_llm-api-pricing-explained" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

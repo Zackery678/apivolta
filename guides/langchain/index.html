@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LangChain with an OpenAI-Compatible Endpoint: Python Guide</title>
+<meta name="description" content="Use langchain-openai&#x27;s ChatOpenAI with a custom base_url to call DeepSeek, GLM, Kimi and Qwen. Streaming, chains, structured output and model selection.">
+<meta name="keywords" content="LangChain OpenAI compatible endpoint, ChatOpenAI base_url, LangChain DeepSeek, LangChain custom LLM, langchain-openai tutorial, LangChain structured output, LangChain API gateway">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/guides/langchain/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LangChain with an OpenAI-Compatible Endpoint: Python Guide">
+<meta property="og:description" content="Use langchain-openai&#x27;s ChatOpenAI with a custom base_url to call DeepSeek, GLM, Kimi and Qwen. Streaming, chains, structured output and model selection.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/guides/langchain/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LangChain with an OpenAI-Compatible Endpoint: Python Guide">
+<meta name="twitter:description" content="Use langchain-openai&#x27;s ChatOpenAI with a custom base_url to call DeepSeek, GLM, Kimi and Qwen. Streaming, chains, structured output and model selection.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/apivolta/guides/"},{"@type":"ListItem","position":3,"name":"LangChain","item":"https://zackery678.github.io/apivolta/guides/langchain/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a separate LangChain integration for each model?","acceptedAnswer":{"@type":"Answer","text":"No. Use ChatOpenAI from langchain-openai with the API Volta base URL and the exact model alias. LangChain treats it as an OpenAI-compatible chat model."}},{"@type":"Question","name":"Why does structured output fail?","acceptedAnswer":{"@type":"Answer","text":"Not every model follows a strict schema equally well. Start with a model that lists structured-output capability, such as DeepSeek V4 Pro or GLM-5.3, and keep the schema small. Add a validation retry for production use."}},{"@type":"Question","name":"Can I use LangGraph with API Volta?","acceptedAnswer":{"@type":"Answer","text":"Yes. LangGraph calls the same chat model object. As long as the model object points at API Volta, graph nodes inherit the endpoint."}},{"@type":"Question","name":"How do I stream tokens in a chain?","acceptedAnswer":{"@type":"Answer","text":"Use .stream() on the chat model or astream_events for a chain. API Volta returns standard SSE chunks that langchain-openai already understands."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/" class="active">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/guides/">Guides</a><span class="sep">/</span><span class="current">LangChain</span></nav>
+    <span class="eyebrow">Guide · 10 minutes</span>
+    <h1>LangChain with an OpenAI-compatible gateway</h1>
+    <p class="lede">LangChain's <code>ChatOpenAI</code> accepts a custom <code>base_url</code>. That is enough to run
+    chains, agents and structured output against DeepSeek, GLM, Kimi, Qwen or MiniMax through one key.</p>
+  </div>
+</section>
+
+<section class="article">
+  <h2>Install</h2>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Shell</span><button class="copy-btn" type="button" data-copy="lc-install">Copy</button></div>
+  <pre><code id="lc-install">pip install langchain-openai langchain pydantic</code></pre>
+</div>
+  <p>Set <code>API_VOLTA_API_KEY</code> in your environment. Do not commit it to a notebook or repository.</p>
+
+  <h2>Create the chat model</h2>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Python</span><button class="copy-btn" type="button" data-copy="lc-basic">Copy</button></div>
+  <pre><code id="lc-basic">import os
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(
+    model=&quot;DeepSeek-V4-Flash&quot;,
+    api_key=os.environ[&quot;API_VOLTA_API_KEY&quot;],
+    base_url=&quot;https://app.apivolta.com/v1&quot;,
+    temperature=0.2,
+)
+
+print(llm.invoke(&quot;Explain the difference between RAG and fine-tuning.&quot;).content)</code></pre>
+</div>
+  <p>The only gateway-specific values are <code>base_url</code> and <code>model</code>. Everything else — messages,
+  temperature, streaming, callbacks — behaves like a normal ChatOpenAI instance.</p>
+
+  <h2>Streaming</h2>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Python</span><button class="copy-btn" type="button" data-copy="lc-stream">Copy</button></div>
+  <pre><code id="lc-stream">for chunk in llm.stream(&quot;Write a 5-step incident response checklist.&quot;):
+    print(chunk.content, end=&quot;&quot;, flush=True)</code></pre>
+</div>
+
+  <h2>Structured output</h2>
+  <p>Use a Pydantic schema and a model with strong instruction following. DeepSeek V4 Pro and GLM-5.3 are the safer
+  choices for strict schemas; flash models may need a retry or a simpler schema.</p>
+  <div class="codeblock">
+  <div class="codeblock-head"><span>Python</span><button class="copy-btn" type="button" data-copy="lc-structured">Copy</button></div>
+  <pre><code id="lc-structured">from pydantic import BaseModel, Field
+from langchain_openai import ChatOpenAI
+
+class Ticket(BaseModel):
+    title: str = Field(description=&quot;Short issue title&quot;)
+    severity: str = Field(description=&quot;low, medium, high or critical&quot;)
+    next_action: str = Field(description=&quot;One concrete next step&quot;)
+
+llm = ChatOpenAI(
+    model=&quot;DeepSeek-V4-Pro&quot;,
+    api_key=os.environ[&quot;API_VOLTA_API_KEY&quot;],
+    base_url=&quot;https://app.apivolta.com/v1&quot;,
+    temperature=0,
+)
+structured = llm.with_structured_output(Ticket)
+print(structured.invoke(&quot;The checkout API returns 502 for 10% of requests.&quot;))</code></pre>
+</div>
+  <div class="callout"><strong>Production tip.</strong> Validate the parsed object and retry once with the validation
+  error appended to the prompt. Model-side schema adherence is probabilistic; your application should still enforce
+  the contract.</div>
+
+  <h2>Chains and RAG</h2>
+  <p>Because the model object is a standard LangChain chat model, it works in LCEL chains, retrieval pipelines and
+  LangGraph nodes. Keep retrieved context small: every retrieved chunk is billed as input on every call. If you need
+  long documents, a 256K-context model such as Kimi K2.6 may let you skip a retrieval layer for a prototype.</p>
+
+  <h2>Model choices</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Use case</th><th>Model</th><th>Input / 1M</th><th>Output / 1M</th></tr></thead>
+    <tbody>
+      <tr><td>Cheapest chain</td><td><code>MiniMax-M3.1-Flash</code></td><td>$0.10</td><td>$0.40</td></tr>
+      <tr><td>General default</td><td><code>DeepSeek-V4-Flash</code></td><td>$0.18</td><td>$0.36</td></tr>
+      <tr><td>Structured output</td><td><code>DeepSeek-V4-Pro</code></td><td>$0.67</td><td>$1.34</td></tr>
+      <tr><td>Long documents</td><td><code>Kimi-K2.6</code></td><td>$0.65</td><td>$2.68</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+<details><summary>Do I need a separate LangChain integration for each model?</summary><div class="answer"><p>No. Use <code>ChatOpenAI</code> from <code>langchain-openai</code> with the API Volta base URL and the exact model alias. LangChain treats it as an OpenAI-compatible chat model.</p></div></details>
+<details><summary>Why does structured output fail?</summary><div class="answer"><p>Not every model follows a strict schema equally well. Start with a model that lists structured-output capability, such as DeepSeek V4 Pro or GLM-5.3, and keep the schema small. Add a validation retry for production use.</p></div></details>
+<details><summary>Can I use LangGraph with API Volta?</summary><div class="answer"><p>Yes. LangGraph calls the same chat model object. As long as the model object points at API Volta, graph nodes inherit the endpoint.</p></div></details>
+<details><summary>How do I stream tokens in a chain?</summary><div class="answer"><p>Use <code>.stream()</code> on the chat model or <code>astream_events</code> for a chain. API Volta returns standard SSE chunks that <code>langchain-openai</code> already understands.</p></div></details>
+</div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Build the chain with $5 of credit</h2><p>One key, published prices and no subscription. Swap models by changing one string.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_langchain" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=guide_langchain" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

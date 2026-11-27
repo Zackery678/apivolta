@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Volta Blog — LLM API Pricing, Models &amp; Integration Notes</title>
+<meta name="description" content="Practical articles on LLM API pricing, model selection, OpenAI-compatible gateways and cost control. Written for developers shipping AI features, not for search engines.">
+<meta name="keywords" content="LLM API pricing blog, AI API cost, DeepSeek V4 comparison, cheapest LLM API, OpenAI compatible API explained, AI gateway guide">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/blog/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="API Volta Blog — LLM API Pricing, Models &amp; Integration Notes">
+<meta property="og:description" content="Practical articles on LLM API pricing, model selection, OpenAI-compatible gateways and cost control. Written for developers shipping AI features, not for search engines.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/blog/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="API Volta Blog — LLM API Pricing, Models &amp; Integration Notes">
+<meta name="twitter:description" content="Practical articles on LLM API pricing, model selection, OpenAI-compatible gateways and cost control. Written for developers shipping AI features, not for search engines.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://zackery678.github.io/apivolta/blog/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/" class="active">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><span class="current">Blog</span></nav>
+    <span class="eyebrow">Notes from the gateway</span>
+    <h1>LLM API pricing and model selection, without the fluff</h1>
+    <p class="lede">Short, practical articles about what models cost, how token billing works and how to keep AI
+    feature budgets predictable.</p>
+  </div>
+</section>
+
+<section class="section"><div class="container"><div class="grid grid-2"><a class="card" href="/apivolta/blog/deepseek-v4-flash-vs-pro/"><span class="tag">Comparison</span><h3 class="mt-2">DeepSeek V4 Flash vs V4 Pro: Price, Context & Use Cases</h3><p>A practical comparison of DeepSeek V4 Flash and V4 Pro: token prices, context windows, when the premium pays off, and worked cost examples.</p><span class="more">Read article →</span></a><a class="card" href="/apivolta/blog/cheapest-llm-api-for-coding-agents/"><span class="tag">Cost</span><h3 class="mt-2">Cheapest LLM APIs for Coding Agents: A Cost Breakdown</h3><p>What a coding agent actually costs per day across 10 models, with token math, routing strategies and the break-even point for a $5 Day Pass.</p><span class="more">Read article →</span></a><a class="card" href="/apivolta/blog/what-is-an-openai-compatible-api/"><span class="tag">Explainer</span><h3 class="mt-2">What Is an OpenAI-Compatible API?</h3><p>A plain-English explanation of OpenAI-compatible endpoints, what works, what differs, and how to evaluate a gateway before migrating.</p><span class="more">Read article →</span></a><a class="card" href="/apivolta/blog/llm-api-pricing-explained/"><span class="tag">Pricing</span><h3 class="mt-2">LLM API Pricing Explained: Input, Output & Real Monthly Cost</h3><p>How per-million-token pricing works, why output costs more, how context and retries inflate bills, and how to estimate monthly spend.</p><span class="more">Read article →</span></a></div></div></section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Put the numbers to work</h2><p>Open the calculator or start with $5 of credit and compare the invoice with the estimate.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_hub" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_hub" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

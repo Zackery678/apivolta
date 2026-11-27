@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI API Integration Guides — OpenAI SDK, Cursor, Cline | API Volta</title>
+<meta name="description" content="Step-by-step guides for connecting Cursor, Cline, Open WebUI, LangChain and the OpenAI SDK to an OpenAI-compatible API gateway. Exact base URLs and model names included.">
+<meta name="keywords" content="OpenAI SDK base_url, Cursor custom API endpoint, Cline OpenAI compatible provider, Open WebUI API connection, LangChain OpenAI compatible endpoint, AI API integration guide, DeepSeek API tutorial">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/guides/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI API Integration Guides — OpenAI SDK, Cursor, Cline | API Volta">
+<meta property="og:description" content="Step-by-step guides for connecting Cursor, Cline, Open WebUI, LangChain and the OpenAI SDK to an OpenAI-compatible API gateway. Exact base URLs and model names included.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/guides/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI API Integration Guides — OpenAI SDK, Cursor, Cline | API Volta">
+<meta name="twitter:description" content="Step-by-step guides for connecting Cursor, Cline, Open WebUI, LangChain and the OpenAI SDK to an OpenAI-compatible API gateway. Exact base URLs and model names included.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://zackery678.github.io/apivolta/guides/"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/" class="active">Guides</a><a href="/apivolta/blog/">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><span class="current">Guides</span></nav>
+    <span class="eyebrow">Setup guides · 5–15 minutes each</span>
+    <h1>Connect your tools to one API</h1>
+    <p class="lede">API Volta speaks the OpenAI API shape, so most integrations are a base URL and a model name.
+    These guides show the exact fields for the tools developers use most.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2"><a class="card" href="/apivolta/guides/openai-sdk/"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 8 4 4-4 4M13 16h4"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div><h3>OpenAI SDK (Python & Node)</h3><p>Change base_url, keep your code. Python and Node examples with streaming and error handling.</p><span class="more">Read the guide →</span></a><a class="card" href="/apivolta/guides/cursor/"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m4 3 7 18 2.5-7.5L21 11 4 3Z"/></svg></div><h3>Cursor</h3><p>Point Cursor at an OpenAI-compatible endpoint and add exact API Volta model names.</p><span class="more">Read the guide →</span></a><a class="card" href="/apivolta/guides/cline/"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01"/></svg></div><h3>Cline</h3><p>Configure an OpenAI Compatible provider inside VS Code and run a coding agent.</p><span class="more">Read the guide →</span></a><a class="card" href="/apivolta/guides/open-webui/"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z"/></svg></div><h3>Open WebUI</h3><p>Connect a self-hosted chat interface to API Volta with a Docker one-liner.</p><span class="more">Read the guide →</span></a><a class="card" href="/apivolta/guides/langchain/"><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg></div><h3>LangChain</h3><p>Use ChatOpenAI with a custom base URL, streaming, chains and structured output.</p><span class="more">Read the guide →</span></a></div>
+    <div class="callout mt-3"><strong>Before you start:</strong> create an API Volta account, add at least $5 of credit
+    and generate an API key. The base URL is always <code>https://app.apivolta.com/v1</code>.</div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px">
+  <div class="container">
+    <div class="section-head"><p class="kicker">Common settings</p><h2>The four values every client asks for</h2></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Field</th><th>Value</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Base URL</td><td><code>https://app.apivolta.com/v1</code></td><td>Some tools expect the URL without <code>/v1</code>; try both if the first fails.</td></tr>
+        <tr><td>API key</td><td>Your API Volta key</td><td>Create it in the dashboard. Do not paste production keys into public repos.</td></tr>
+        <tr><td>Model</td><td>Exact alias, e.g. <code>DeepSeek-V4-Flash</code></td><td>Aliases are case-sensitive. See the <a href="/apivolta/models/">catalog</a>.</td></tr>
+        <tr><td>Context window</td><td>Model-dependent</td><td>For DeepSeek V4 Flash use 131072; Kimi K2.6 uses 262144.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Need a key first?</h2><p>Create an account, add $5 of credit and copy a key from the dashboard.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=guides_hub" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=guides_hub" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>

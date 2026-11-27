@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is an OpenAI-Compatible API?</title>
+<meta name="description" content="OpenAI-compatible APIs use the same request and response shapes as OpenAI, so existing SDKs work with a different base URL. Here is what that means in practice.">
+<meta name="keywords" content="what is an OpenAI-compatible API, OpenAI compatible endpoint, base_url OpenAI SDK, API gateway compatibility, OpenAI API alternative, LLM API gateway explained">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="API Volta">
+<link rel="canonical" href="https://zackery678.github.io/apivolta/blog/what-is-an-openai-compatible-api/">
+<meta property="og:site_name" content="API Volta">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Is an OpenAI-Compatible API?">
+<meta property="og:description" content="OpenAI-compatible APIs use the same request and response shapes as OpenAI, so existing SDKs work with a different base URL. Here is what that means in practice.">
+<meta property="og:url" content="https://zackery678.github.io/apivolta/blog/what-is-an-openai-compatible-api/">
+<meta property="og:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is an OpenAI-Compatible API?">
+<meta name="twitter:description" content="OpenAI-compatible APIs use the same request and response shapes as OpenAI, so existing SDKs work with a different base URL. Here is what that means in practice.">
+<meta name="twitter:image" content="https://zackery678.github.io/apivolta/assets/og-cover.png">
+<meta name="theme-color" content="#07070b">
+<link rel="icon" href="/apivolta/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/apivolta/assets/logo.png">
+<link rel="apple-touch-icon" href="/apivolta/assets/logo.png">
+<link rel="stylesheet" href="/apivolta/assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"/apivolta/"},{"@type":"ListItem","position":2,"name":"Blog","item":"/apivolta/blog/"},{"@type":"ListItem","position":3,"name":"Explainer","item":"https://zackery678.github.io/apivolta/blog/what-is-an-openai-compatible-api/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"What Is an OpenAI-Compatible API?","description":"OpenAI-compatible APIs use the same request and response shapes as OpenAI, so existing SDKs work with a different base URL. Here is what that means in practice.","datePublished":"2026-11-27","dateModified":"2026-11-27","author":{"@type":"Organization","name":"API Volta"},"publisher":{"@type":"Organization","name":"API Volta","logo":{"@type":"ImageObject","url":"https://app.apivolta.com/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://zackery678.github.io/apivolta/blog/what-is-an-openai-compatible-api/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is an OpenAI-compatible API the same as OpenAI?","acceptedAnswer":{"@type":"Answer","text":"No. It implements the same request and response shapes, but the models and operator are different. API Volta is an independent gateway and is not affiliated with OpenAI."}},{"@type":"Question","name":"Can I use the official OpenAI SDK?","acceptedAnswer":{"@type":"Answer","text":"Yes. Set base_url to the gateway and use the gateway's model alias. The SDK does not need to be modified."}},{"@type":"Question","name":"Are all OpenAI features supported?","acceptedAnswer":{"@type":"Answer","text":"No. Chat completions, streaming and tool calls are the common core. Files, batches, assistants and fine-tuning are separate APIs and should be verified individually."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/apivolta/" aria-label="API Volta home">
+      <img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30">
+      <span>API Volta</span>
+    </a>
+    <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/" class="active">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/apivolta/">Home</a><span class="sep">/</span><a href="/apivolta/blog/">Blog</a><span class="sep">/</span><span class="current">Explainer</span></nav>
+    <span class="eyebrow">Explainer · 2026-11-27</span>
+    <h1>What Is an OpenAI-Compatible API?</h1>
+    <p class="lede">OpenAI-compatible APIs use the same request and response shapes as OpenAI, so existing SDKs work with a different base URL. Here is what that means in practice.</p>
+  </div>
+</section>
+<section class="article">
+  <div class="meta"><span>By API Volta</span><span>Updated 2026-11-27</span><span>5 min read</span></div>
+  
+<p class="lead">An “OpenAI-compatible API” implements the same HTTP contract as OpenAI's API: the same endpoint
+paths, JSON field names and streaming format. The practical benefit is simple — code written for the OpenAI SDK can
+talk to a different provider by changing the base URL and the model name.</p>
+
+<h2>The two-line change</h2>
+<p>This is the entire migration for a basic chat call:</p>
+<pre><code>client = OpenAI(
+    api_key="YOUR_KEY",
+-   base_url="https://api.openai.com/v1",
++   base_url="https://app.apivolta.com/v1",
+)
+resp = client.chat.completions.create(
+-   model="gpt-4o",
++   model="DeepSeek-V4-Flash",
+    messages=[...],
+)</code></pre>
+<p>The SDK still builds the request, parses the response and exposes <code>choices</code>, <code>usage</code> and
+streaming deltas exactly as before. You do not install a vendor-specific client.</p>
+
+<h2>What “compatible” usually covers</h2>
+<ul>
+  <li><strong>Chat completions.</strong> <code>POST /v1/chat/completions</code> with messages, temperature, max tokens and tools.</li>
+  <li><strong>Streaming.</strong> Server-sent events with incremental deltas.</li>
+  <li><strong>Usage reporting.</strong> Prompt, completion and total token counts in the response.</li>
+  <li><strong>Responses API.</strong> Some gateways also expose <code>/v1/responses</code>; check the model's supported endpoints.</li>
+  <li><strong>Tool calling.</strong> Function definitions and tool-result messages, where the model supports them.</li>
+</ul>
+
+<h2>What “compatible” does not guarantee</h2>
+<p>Compatibility is a contract about shapes, not about every feature. Before migrating a production workload, verify:</p>
+<ol>
+  <li><strong>Model names.</strong> Every gateway uses its own aliases. API Volta uses exact names such as <code>DeepSeek-V4-Flash</code>; case matters.</li>
+  <li><strong>Feature coverage.</strong> Vision, structured output, tool calling and reasoning fields vary by model.</li>
+  <li><strong>Context limits.</strong> The gateway may accept a request that the upstream model later rejects if the context is too long.</li>
+  <li><strong>Rate limits and concurrency.</strong> A 429 from the gateway is not the same as an OpenAI rate limit; check the body and headers.</li>
+  <li><strong>Other endpoints.</strong> Files, batches, assistants and fine-tuning are separate APIs and are not implied by chat compatibility.</li>
+</ol>
+<div class="callout"><strong>Rule of thumb:</strong> if your code only uses chat completions, streaming and tool calls,
+migration is usually hours. If it depends on assistants, files or batch jobs, check each endpoint explicitly.</div>
+
+<h2>Why gateways use this contract</h2>
+<p>OpenAI's API became the common language for LLM tooling. Coding agents, chat UIs and orchestration frameworks all
+speak it. A gateway that implements the contract can sit behind those tools without requiring a plugin for every
+model vendor. That is why Cursor, Cline, Open WebUI and LangChain can all use API Volta with the same four values:
+base URL, API key, model name and context window.</p>
+
+<h2>A five-minute compatibility test</h2>
+<ol>
+  <li>Send a non-streaming chat request and inspect <code>choices[0].message.content</code>.</li>
+  <li>Send the same request with <code>stream=True</code> and confirm deltas arrive incrementally.</li>
+  <li>Send a tool definition and a tool-result message; confirm the model returns a tool call.</li>
+  <li>Send a deliberately invalid model name and confirm you get a clear 404.</li>
+  <li>Send a request near the context limit and observe the error shape.</li>
+</ol>
+<p>If all five behave predictably, the gateway is compatible enough for most applications.</p>
+
+<h2>Try the contract</h2>
+<p>API Volta exposes <code>https://app.apivolta.com/v1</code> with chat completions and responses for the models that
+list them. The <a href="/apivolta/guides/openai-sdk/">OpenAI SDK guide</a> has Python and Node examples; the <a href="/apivolta/models/">catalog</a>
+lists exact aliases.</p>
+
+  <h2>FAQ</h2>
+  <div class="faq">
+<details><summary>Is an OpenAI-compatible API the same as OpenAI?</summary><div class="answer"><p>No. It implements the same request and response shapes, but the models and operator are different. API Volta is an independent gateway and is not affiliated with OpenAI.</p></div></details>
+<details><summary>Can I use the official OpenAI SDK?</summary><div class="answer"><p>Yes. Set <code>base_url</code> to the gateway and use the gateway's model alias. The SDK does not need to be modified.</p></div></details>
+<details><summary>Are all OpenAI features supported?</summary><div class="answer"><p>No. Chat completions, streaming and tool calls are the common core. Files, batches, assistants and fine-tuning are separate APIs and should be verified individually.</p></div></details>
+</div>
+  <p class="small muted">Prices referenced in this article are the published USD list prices as of 2026-11-27 and may
+  change. The live catalog on app.apivolta.com is authoritative.</p>
+</section>
+<section class="section-tight"><div class="container"><h2>Keep reading</h2><div class="grid grid-3"><a class="card" href="/apivolta/blog/llm-api-pricing-explained/"><span class="tag">Pricing</span><h3 class="mt-2">LLM API Pricing Explained: Input, Output & Real Monthly Cost</h3><p>How per-million-token pricing works, why output costs more, how context and retries inflate bills, and how to estimate monthly spend.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/deepseek-v4-flash-vs-pro/"><span class="tag">Comparison</span><h3 class="mt-2">DeepSeek V4 Flash vs V4 Pro: Price, Context & Use Cases</h3><p>A practical comparison of DeepSeek V4 Flash and V4 Pro: token prices, context windows, when the premium pays off, and worked cost examples.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/cheapest-llm-api-for-coding-agents/"><span class="tag">Cost</span><h3 class="mt-2">Cheapest LLM APIs for Coding Agents: A Cost Breakdown</h3><p>What a coding agent actually costs per day across 10 models, with token math, routing strategies and the break-even point for a $5 Day Pass.</p><span class="more">Read →</span></a></div></div></section>
+<section class="section-tight"><div class="container"><div class="cta-band">
+  <h2>Try the models in this article</h2><p>Add $5 of credit, run your own prompts and compare the real invoice with the estimates.</p>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_what-is-an-openai-compatible-api" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_what-is-an-openai-compatible-api" rel="noopener">See published prices</a>
+  </div>
+</div></div></section>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/apivolta/"><img src="/apivolta/assets/logo.png" alt="API Volta" width="30" height="30"><span>API Volta</span></a>
+        <p>An OpenAI-compatible API gateway for DeepSeek, GLM, Kimi, Qwen, MiniMax and Hunyuan. Prepaid credits, published USD prices and no subscription required.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="/apivolta/models/">Model catalog</a>
+        <a href="/apivolta/pricing/">Pricing</a>
+        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
+      </div>
+      <div class="footer-col">
+        <h4>Learn</h4>
+        <a href="/apivolta/guides/">Integration guides</a>
+        <a href="/apivolta/blog/">Blog</a>
+        <a href="/apivolta/faq/">FAQ</a>
+        <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="/apivolta/about/">About</a>
+        <a href="mailto:support@apivolta.com">support@apivolta.com</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+      </div>
+    </div>
+    <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
+      <span>Last updated: 2026-11-27</span>
+    </div>
+  </div>
+</footer>
+<script src="/apivolta/assets/app.js" defer></script>
+</body>
+</html>
