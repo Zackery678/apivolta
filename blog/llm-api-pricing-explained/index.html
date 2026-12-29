@@ -40,8 +40,8 @@
     </a>
     <nav class="main-nav" id="main-nav" aria-label="Primary navigation"><a href="/apivolta/models/">Models</a><a href="/apivolta/pricing/">Pricing</a><a href="/apivolta/day-pass/">Day Pass</a><a href="/apivolta/guides/">Guides</a><a href="/apivolta/blog/" class="active">Blog</a><a href="/apivolta/faq/">FAQ</a></nav>
     <div class="header-actions">
-      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Docs</a>
-      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">Get API key</a>
+      <a class="btn btn-ghost btn-sm" href="https://app.apivolta.com/docs?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=nav">Docs</a>
+      <a class="btn btn-primary btn-sm" href="https://app.apivolta.com/sign-up?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=nav">Get API key</a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -71,12 +71,12 @@ four characters. The exact tokenizer varies by model, but for estimation, 1,000 
 <div class="table-wrap"><table>
   <thead><tr><th>Model</th><th class="num">Input / 1M</th><th class="num">Output / 1M</th><th class="num">Blended 4:1</th></tr></thead>
   <tbody>
-    <tr><td>MiniMax M3.1 Flash</td><td class="num">$0.10</td><td class="num">$0.40</td><td class="num">$0.16</td></tr>
-    <tr><td>GLM-5.3 Flash</td><td class="num">$0.12</td><td class="num">$0.41</td><td class="num">$0.178</td></tr>
-    <tr><td>DeepSeek V4 Flash</td><td class="num">$0.18</td><td class="num">$0.36</td><td class="num">$0.216</td></tr>
-    <tr><td>DeepSeek V4 Pro</td><td class="num">$0.67</td><td class="num">$1.34</td><td class="num">$0.804</td></tr>
-    <tr><td>Kimi K2.6</td><td class="num">$0.65</td><td class="num">$2.68</td><td class="num">$1.056</td></tr>
-    <tr><td>GLM-5.3</td><td class="num">$1.16</td><td class="num">$4.06</td><td class="num">$1.74</td></tr>
+    <tr><td>MiniMax M3.1 Flash</td><td class="num">$0.20</td><td class="num">$0.80</td><td class="num">$0.320</td></tr>
+    <tr><td>GLM-5.3 Flash</td><td class="num">$0.06</td><td class="num">$0.19</td><td class="num">$0.086</td></tr>
+    <tr><td>DeepSeek V4.1 Flash</td><td class="num">$0.07</td><td class="num">$0.26</td><td class="num">$0.108</td></tr>
+    <tr><td>DeepSeek V4 Pro</td><td class="num">$1.25</td><td class="num">$3.75</td><td class="num">$1.750</td></tr>
+    <tr><td>Kimi K2.6</td><td class="num">$0.78</td><td class="num">$3.22</td><td class="num">$1.268</td></tr>
+    <tr><td>GLM-5.3</td><td class="num">$0.53</td><td class="num">$1.66</td><td class="num">$0.756</td></tr>
   </tbody>
 </table></div>
 <p>The blended column assumes 80% input and 20% output: <code>0.8 × input + 0.2 × output</code>. Your mix will differ,
@@ -88,11 +88,11 @@ higher to reflect that. The ratio matters: a model with cheap input but expensiv
 it looks for chatty applications.</p>
 <p>Example: 2,000 input and 500 output tokens.</p>
 <ul>
-  <li><strong>DeepSeek V4 Flash:</strong> 2,000/1M × $0.18 + 500/1M × $0.36 = $0.00036 + $0.00018 = <strong>$0.00054</strong></li>
-  <li><strong>GLM-5.3:</strong> 2,000/1M × $1.16 + 500/1M × $4.06 = $0.00232 + $0.00203 = <strong>$0.00435</strong></li>
+  <li><strong>DeepSeek V4.1 Flash:</strong> 2,000/1M × $0.07 + 500/1M × $0.26 = $0.00014 + $0.00013 = <strong>$0.00027</strong></li>
+  <li><strong>GLM-5.3:</strong> 2,000/1M × $0.53 + 500/1M × $1.66 = $0.00106 + $0.00083 = <strong>$0.00189</strong></li>
 </ul>
-<p>The same request costs about 8x more on GLM-5.3. At 1,000 requests per day, that is $0.54 versus $4.35 per day,
-or $16.20 versus $130.50 per month.</p>
+<p>The same request costs about 7x more on GLM-5.3. At 1,000 requests per day, that is $0.27 versus $1.89 per day,
+or $8.10 versus $56.70 per month.</p>
 
 <h2>Five things that inflate a bill</h2>
 <ol>
@@ -109,13 +109,12 @@ or $16.20 versus $130.50 per month.</p>
          + output tokens per request ÷ 1,000,000 × output price)
          × requests per day × days per month</code></pre>
 <p>Start with measured numbers, not guesses: log one week of <code>usage</code> from real requests, then extrapolate.
-The <a href="/apivolta/tools/cost-calculator/">API Volta cost calculator</a> does the arithmetic for every model in the catalog.</p>
+The <a href="/apivolta/tools/cost-calculator/">API Volta cost calculator</a> does the arithmetic for the model examples shown.</p>
 
 <h2>When a flat three-day pass wins</h2>
 <p>Metered pricing is efficient for steady, low-volume usage. For a burst — an agent running all day, a batch
 migration, an evaluation sweep — a flat pass can be cheaper and easier to budget. API Volta's
-<a href="/apivolta/day-pass/">$5 Day Pass</a> covers unlimited tokens on DeepSeek V4.1 Flash for 72 hours (3 days); the break-even is
-roughly 20–22 million blended tokens across the three days (about 7 million a day).</p>
+<a href="/apivolta/day-pass/">$8.80 Day Pass</a> covers unlimited tokens on DeepSeek V4.1 Flash for 72 hours (3 days); compare it with your estimated metered cost for that same 72-hour period.</p>
 
 <h2>The takeaway</h2>
 <p>Compare models on a blended cost that reflects your input/output mix, include retries and context growth, and
@@ -130,15 +129,15 @@ three attempts or produces longer answers.</p>
 </div>
   <p class="small muted">Prices referenced in this article are the published USD list prices as of 2026-11-27 and may
   change. The live catalog on app.apivolta.com is authoritative.</p>
-  <p class="small">More pricing and billing notes live on the <a href="https://app.apivolta.com/blog?utm_source=github_pages&utm_medium=referral&utm_campaign=main_blog_llm-api-pricing-explained">API Volta blog</a> on
+  <p class="small">More pricing and billing notes live on the <a href="https://app.apivolta.com/blog?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=main_blog_llm-api-pricing-explained">API Volta blog</a> on
   app.apivolta.com — model price breakdowns, USDT top-up guides and pay-as-you-go explainers.</p>
 </section>
-<section class="section-tight"><div class="container"><h2>Keep reading</h2><div class="grid grid-3"><a class="card" href="/apivolta/blog/cheapest-llm-api-for-coding-agents/"><span class="tag">Cost</span><h3 class="mt-2">Cheapest LLM APIs for Coding Agents: A Cost Breakdown</h3><p>What a coding agent actually costs per day across 10 models, with token math, routing strategies and the break-even point for a $5 Day Pass.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/deepseek-v4-flash-vs-pro/"><span class="tag">Comparison</span><h3 class="mt-2">DeepSeek V4 Flash vs V4 Pro: Price, Context & Use Cases</h3><p>A practical comparison of DeepSeek V4 Flash and V4 Pro: token prices, context windows, when the premium pays off, and worked cost examples.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/what-is-an-openai-compatible-api/"><span class="tag">Explainer</span><h3 class="mt-2">What Is an OpenAI-Compatible API?</h3><p>A plain-English explanation of OpenAI-compatible endpoints, what works, what differs, and how to evaluate a gateway before migrating.</p><span class="more">Read →</span></a></div></div></section>
+<section class="section-tight"><div class="container"><h2>Keep reading</h2><div class="grid grid-3"><a class="card" href="/apivolta/blog/cheapest-llm-api-for-coding-agents/"><span class="tag">Cost</span><h3 class="mt-2">Cheapest LLM APIs for Coding Agents: A Cost Breakdown</h3><p>What a coding agent actually costs per day across selected models, with token math, routing strategies and the break-even point for an $8.80 Day Pass.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/deepseek-v4-flash-vs-pro/"><span class="tag">Comparison</span><h3 class="mt-2">DeepSeek V4.1 Flash vs V4 Pro: Price, Context & Use Cases</h3><p>A practical comparison of DeepSeek V4.1 Flash and V4 Pro: token prices, context windows, when the premium pays off, and worked cost examples.</p><span class="more">Read →</span></a><a class="card" href="/apivolta/blog/what-is-an-openai-compatible-api/"><span class="tag">Explainer</span><h3 class="mt-2">What Is an OpenAI-Compatible API?</h3><p>A plain-English explanation of OpenAI-compatible endpoints, what works, what differs, and how to evaluate a gateway before migrating.</p><span class="more">Read →</span></a></div></div></section>
 <section class="section-tight"><div class="container"><div class="cta-band">
   <h2>Try the models in this article</h2><p>Add $5 of credit, run your own prompts and compare the real invoice with the estimates.</p>
   <div class="btn-row">
-    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_llm-api-pricing-explained" rel="noopener">Create a free account</a>
-    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&utm_medium=referral&utm_campaign=blog_llm-api-pricing-explained" rel="noopener">See published prices</a>
+    <a class="btn btn-primary" href="https://app.apivolta.com/sign-up?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=blog_llm-api-pricing-explained" rel="noopener">Create a free account</a>
+    <a class="btn btn-ghost" href="https://app.apivolta.com/pricing?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=blog_llm-api-pricing-explained" rel="noopener">See published prices</a>
   </div>
 </div></div></section>
 
@@ -154,9 +153,9 @@ three attempts or produces longer answers.</p>
         <h4>Product</h4>
         <a href="/apivolta/models/">Model catalog</a>
         <a href="/apivolta/pricing/">Pricing</a>
-        <a href="/apivolta/day-pass/">$5 Day Pass</a>
+        <a href="/apivolta/day-pass/">$8.80 Day Pass</a>
         <a href="/apivolta/tools/cost-calculator/">Cost calculator</a>
-        <a href="https://app.apivolta.com/docs?utm_source=github_pages&utm_medium=referral&utm_campaign=nav">API documentation</a>
+        <a href="https://app.apivolta.com/docs?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=nav">API documentation</a>
         <a href="https://app.apivolta.com/api/status" rel="noopener">Service status</a>
       </div>
       <div class="footer-col">
@@ -165,21 +164,21 @@ three attempts or produces longer answers.</p>
         <a href="/apivolta/blog/">Blog</a>
         <a href="/apivolta/faq/">FAQ</a>
         <a href="/apivolta/alternatives/openrouter/">OpenRouter alternative</a>
-        <a href="https://app.apivolta.com/compare?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Compare models</a>
+        <a href="https://app.apivolta.com/compare?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=footer" rel="noopener">Compare models</a>
       </div>
       <div class="footer-col">
         <h4>Company</h4>
         <a href="/apivolta/about/">About</a>
         <a href="mailto:support@apivolta.com">support@apivolta.com</a>
-        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Terms of Service</a>
-        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Privacy Policy</a>
-        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&utm_medium=referral&utm_campaign=footer" rel="noopener">Refund Policy</a>
+        <a href="https://app.apivolta.com/user-agreement?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=footer" rel="noopener">Terms of Service</a>
+        <a href="https://app.apivolta.com/privacy-policy?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=footer" rel="noopener">Privacy Policy</a>
+        <a href="https://app.apivolta.com/refund-policy?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=marketing_acquisition_20261229&amp;utm_content=footer" rel="noopener">Refund Policy</a>
       </div>
     </div>
     <p class="disclaimer">API Volta is an independent API gateway and is not affiliated with, endorsed by, or sponsored by DeepSeek, Zhipu AI, Moonshot AI, Alibaba, MiniMax, Tencent, OpenAI or any other model provider. Model and company names are trademarks of their respective owners. Prices and model availability may change; the live catalog and checkout are authoritative. This site links to app.apivolta.com for account creation, payment and API usage.</p>
     <div class="footer-bottom">
       <span>&copy; <span id="year">2026</span> API Volta. All rights reserved.</span>
-      <span>Last updated: 2026-11-27</span>
+      <span>Last updated: 2026-12-29</span>
     </div>
   </div>
 </footer>

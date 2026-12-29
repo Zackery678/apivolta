@@ -14,10 +14,10 @@ This site is a top-of-funnel resource: model landing pages, a price catalog, int
 
 ```
 index.html                     Home
-models/                        Full catalog (21 models) with filters
-models/<slug>/                 13 model landing pages
+models/                        Selected catalog examples with filters
+models/<slug>/                 Model guides, including a legacy DeepSeek link
 pricing/                       Pay-as-you-go, Day Pass, memberships
-day-pass/                      $5 / 24h unlimited DeepSeek
+day-pass/                      $8.80 / 72h DeepSeek V4.1 Flash
 tools/cost-calculator/         Interactive token-cost calculator
 alternatives/openrouter/       Fair comparison and migration guide
 guides/                        5 integration guides (OpenAI SDK, Cursor, Cline, Open WebUI, LangChain)
@@ -29,11 +29,11 @@ llms.txt                       Summary for AI crawlers
 
 ## Price accuracy
 
-Prices are mirrored from the live catalog (`https://app.apivolta.com/api/commercial/catalog`) as of **2026-11-27**. The live catalog and checkout are authoritative. To refresh, edit `gh-pages-build/` in the parent workspace, rebuild, and commit the generated output.
+Selected standard model prices were checked against the live catalog (`https://app.apivolta.com/api/commercial/catalog`) as of **2026-12-29**. The live catalog and checkout are authoritative. To refresh, edit `gh-pages-build/` in the parent workspace, rebuild with `build.py --output <isolated-directory>`; never generate into the shared checkout.
 
 ## Notes
 
 - No secrets, API keys or customer data are stored in this repository.
 - The site is plain HTML/CSS/JS; there is no build step on GitHub Pages.
-- Canonical URLs are self-referential under `/apivolta/`. If a custom domain is added later, regenerate the canonical/sitemap base.
+- Canonical URLs are normally self-referential under `/apivolta/`; the retired DeepSeek model page points to its successor. If a custom domain is added later, regenerate the canonical/sitemap base.
 - API Volta is an independent gateway and is not affiliated with the model vendors.
